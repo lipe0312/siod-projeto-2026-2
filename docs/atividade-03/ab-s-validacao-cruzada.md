@@ -10,7 +10,7 @@ Testes de 13/10/2026. A consulta está em [`pipeline/fontes/ab_s.py`](../../pipe
 | Já existe uma resposta válida (200)? | **Não.** Nenhum UUID real disponível; as 9 respostas são 404 ou 500 | estudo de 13/10/2026 |
 | A API valida o formato do código? | Não. Um texto qualquer recebe o mesmo 404 de um UUID inexistente em 2 endpoints, e um erro interno (500) no terceiro | estudo de 13/10/2026 |
 | O UUID sai do PDF? | Sim, pelo texto, com `pdfplumber`, quando o PDF tem camada de texto. Por OCR de um print, não: o melhor resultado acertou 29 de 36 caracteres | caderno, seção 7 (PDF); estudo de 13/10/2026 (OCR) |
-| Quantos dos 9 critérios do relatório o projeto verifica com fonte aberta? | 2 inteiros (Lista Suja e embargos do IBAMA) e 1 parcial (CAR). Ficam 6 sem verificação, 4 deles obrigatórios | `ab_s.CRITERIOS`; caderno, seção 7 |
+| Quantos dos 9 critérios do relatório o projeto verifica com fonte aberta? | 5 inteiros (Lista Suja, terra indígena, quilombola, embargos do IBAMA e unidade de conservação) e 1 parcial (CAR). Ficam 3 sem verificação (1, 2 e 8), 1 deles obrigatório (o 1) | `ab_s.CRITERIOS`; caderno, seção 7 |
 | O canal público serve para acompanhar uma carteira? | Não. Valida um relatório por vez e depende de o produtor emiti-lo (seção 7) | — |
 
 O AB+S entra no projeto como **referência pontual**: confirma um relatório que o produtor apresenta e é exibido ao lado do pré-diagnóstico. Não substitui o pré-diagnóstico em carteira e não é recriado por ele.
@@ -119,7 +119,7 @@ Quando houver resultado oficial, cada critério é classificado assim:
 
 Dois casos dos prints entram como regra desde já: "Não conforme" por falta de dado no INCRA (critérios 2 e 8) não é pendência do produtor e é classificado à parte; e um critério não obrigatório não conforme não muda a qualificação.
 
-Com a cobertura atual, o melhor caso possível em um relatório é comparar 3 dos 9 critérios. A matriz é preenchida por critério e só tem sentido com uma amostra de relatórios reais; com um único relatório, ela serve para conferir o mapeamento, não para medir qualidade.
+Com a cobertura atual, o melhor caso possível em um relatório é comparar 6 dos 9 critérios. A matriz é preenchida por critério e só tem sentido com uma amostra de relatórios reais; com um único relatório, ela serve para conferir o mapeamento, não para medir qualidade.
 
 ## 8. Viabilidade para o técnico (B5)
 
