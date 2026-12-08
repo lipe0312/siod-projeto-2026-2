@@ -235,7 +235,7 @@ def _resumo(linhas: list[dict]) -> str:
     for sit, grupo, rotulo in GRUPOS:
         membros = [r for r in linhas if r["situacao"] == sit]
         area = sum(float(r["area_ha"]) for r in membros if (r.get("area_ha") or "").replace(".", "", 1).isdigit())
-        icone, classe = grupo, f"st-{grupo}"
+        icone, classe = grupo, "st-nao" if grupo == "sem" else f"st-{grupo}"  # sem pendência nunca verde
         if grupo == "sem" and any(r["faltam"] or r["faltam"] is None for r in membros):
             icone, classe = "nao", "st-nao"  # nunca verde com critério sem verificação
         botoes.append(
