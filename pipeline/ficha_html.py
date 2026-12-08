@@ -12,7 +12,7 @@ COR_SITUACAO = {"pendência": "pend", "indício": "ind", "sem ocorrência": "nv"
                 "inconclusivo": "inc", "com pendência": "pend", "com indício": "ind",
                 "sem pendência nas fontes verificadas": "nv"}  # nunca verde: triagem preliminar
 
-SIMBOLO = {"pendência": "✕", "indício": "!", "sem ocorrência": "✓", "não verificado": "?", "inconclusivo": "…"}
+SIMBOLO = {"pendência": "✕", "indício": "!", "sem ocorrência": "–", "não verificado": "?", "inconclusivo": "…"}
 NOME_BIOMA = {"amazonia": "Amazônia", "caatinga": "Caatinga", "cerrado": "Cerrado", "mata_atlantica": "Mata Atlântica",
               "pampa": "Pampa", "pantanal": "Pantanal"}
 VERIFICADOS = ("car", "embargo", "desmatamento", "lista_suja", "terra_indigena", "quilombola", "unidade_conservacao")
