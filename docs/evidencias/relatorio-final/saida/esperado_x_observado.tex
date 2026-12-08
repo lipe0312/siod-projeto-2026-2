@@ -1,0 +1,26 @@
+% Gerado por docs/evidencias/relatorio-final/01_esperado_x_observado.py (requer \usepackage{booktabs})
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Esperado $\times$ observado dos casos de triagem (situação do critério / resultado geral)}
+\label{tab:esperado-observado}
+\begin{tabular}{rp{4.2cm}p{2.4cm}lp{2.6cm}p{2.6cm}c}
+\toprule
+\# & Caso & Categoria & Critério & Esperado & Observado & Confere \\
+\midrule
+1 & Embargo por polígono dentro do imóvel & com indício ou pendência & \texttt{embargo} & pendência / com pendência & pendência / com pendência & sim \\
+2 & Embargo só por coordenada dentro do imóvel & com indício ou pendência & \texttt{embargo} & pendência / com pendência & pendência / com pendência & sim \\
+3 & Embargo longe do imóvel, achado pelo documento (hash) & com indício ou pendência & \texttt{embargo} & pendência / com pendência & pendência / com pendência & sim \\
+4 & Alerta DETER confirmado pelo PRODES & com indício ou pendência & \texttt{desmatamento} & pendência / com pendência & pendência / com pendência & sim \\
+5 & Alerta DETER aguardando consolidação do PRODES & com indício ou pendência & \texttt{desmatamento} & indício / com indício & indício / com indício & sim \\
+6 & Polígono PRODES 2021 (começa antes do corte) & com indício ou pendência & \texttt{desmatamento} & indício / com indício & indício / com indício & sim \\
+7 & Terra indígena regularizada sobre o imóvel & com indício ou pendência & \texttt{terra\_indigena} & pendência / com pendência & pendência / com pendência & sim \\
+8 & Unidade de conservação só com ponto dentro & com indício ou pendência & \texttt{unidade\_conservacao} & indício / com indício & indício / com indício & sim \\
+9 & Alerta DETER só na divisa (tangente, 10 m) & sem indício nas fontes consultadas & \texttt{desmatamento} & sem ocorrência / sem pendência nas fontes verificadas & sem ocorrência / sem pendência nas fontes verificadas & sim \\
+10 & Imóvel sem nada nas fontes & sem indício nas fontes consultadas & \texttt{embargo} & sem ocorrência / sem pendência nas fontes verificadas & sem ocorrência / sem pendência nas fontes verificadas & sim \\
+11 & Fonte de terra indígena não carregada & verificação incompleta & \texttt{terra\_indigena} & inconclusivo / inconclusivo & inconclusivo / inconclusivo & sim \\
+12 & Ponto dentro de dois CARs & verificação incompleta & \texttt{car} & inconclusivo / inconclusivo & inconclusivo / inconclusivo & sim \\
+13 & PRODES indisponível com alerta dentro & verificação incompleta & \texttt{desmatamento} & inconclusivo / inconclusivo & inconclusivo / inconclusivo & sim \\
+\bottomrule
+\end{tabular}
+\par\smallskip 13 de 13 conferem
+\end{table}
