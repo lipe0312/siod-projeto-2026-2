@@ -1,0 +1,23 @@
+% Gerado por docs/evidencias/relatorio-final/03_matriz_cobertura.py; não editar à mão.
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Cobertura dos critérios do AgroBrasil+Sustentável pelo AgroValid}
+\begin{tabularx}{\textwidth}{@{}p{0.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+\textbf{AB+S} & \textbf{Critério} & \textbf{Situação} & \textbf{Fonte e camada} & \textbf{Geometria} & \textbf{Condição ou motivo} & \textbf{Carga} \\
+\midrule
+1 & Fundiária:\allowbreak{} dados cadastrais & não verificado & INCRA (SNCR); não se aplica & não se aplica & Motivo:\allowbreak{} A consulta pública do SNCR tem hCaptcha e não traz a situação cadastral; o CCIR trazido pelo produtor no atendimento supre o dado & não se aplica \\
+2 & Fundiária:\allowbreak{} dados geoespaciais & não verificado & SIGEF-\allowbreak{}GEO (INCRA); não se aplica & não se aplica & Motivo:\allowbreak{} Acervo do INCRA sem DNS também de uma máquina no Brasil (02/\allowbreak{}11/\allowbreak{}2026) e SIGEF com login gov.br; o espelho do CMR/\allowbreak{}FUNAI só tem parcelas em volta de terras indígenas (ADR 0016) & não se aplica \\
+3 & Ambiental:\allowbreak{} CAR & parcial & SICAR (SFB); WFS sicar:\allowbreak{}sicar\_\allowbreak{}imoveis\_\allowbreak{}\{uf\} (ADR 0007) & polígono do CAR consultado por UF & Status CA/\allowbreak{}SU:\allowbreak{} pendência; PE/\allowbreak{}notifica:\allowbreak{} indício; CAR principal se fração do objeto no CAR $\geq$ 0,50; tangente se $<$ 0,05 e largura $<$ 30 m. Vínculo CAR-\allowbreak{}SNCR não verificado & consulta sob demanda (SICAR) \\
+4 & Trabalhista:\allowbreak{} Lista Suja & verificado & MTE (Lista Suja); PDF oficial do MTE & nenhuma (só documento, por HMAC) & Documento pseudonimizado consta na lista:\allowbreak{} pendência & 03/\allowbreak{}11/\allowbreak{}2026 \\
+5 & Sobreposição:\allowbreak{} terras indígenas & verificado & FUNAI; WFS Funai:\allowbreak{}tis\_\allowbreak{}poligonais & polígonos das terras indígenas & Sobreposição com o CAR:\allowbreak{} pendência (fração do CAR; ADR 0014) & 03/\allowbreak{}11/\allowbreak{}2026 \\
+6 & Sobreposição:\allowbreak{} área quilombola & verificado & INCRA (via CMR/\allowbreak{}FUNAI) e IBGE 2022; WFS CMR-\allowbreak{}PUBLICO:\allowbreak{}lim\_\allowbreak{}quilombolas\_\allowbreak{}a; IBGE Censo 2022 & polígonos de territórios quilombolas & Sobreposição com o CAR:\allowbreak{} pendência; em estudo, título anulado ou fase em branco:\allowbreak{} indício (ADR 0016) & 03/\allowbreak{}11/\allowbreak{}2026 \\
+7 & Ambiental:\allowbreak{} embargos do IBAMA & verificado & IBAMA; termo de embargo (Portal de Dados Abertos) & polígono, coordenada ou documento do embargo & Embargo por documento ou sobreposição:\allowbreak{} pendência; CAR principal se fração do objeto no CAR $\geq$ 0,50; tangente se $<$ 0,05 e largura $<$ 30 m & 03/\allowbreak{}11/\allowbreak{}2026 \\
+8 & Sobreposição:\allowbreak{} CAR x SIGEF-\allowbreak{}GEO & não verificado & CAR e SIGEF-\allowbreak{}GEO; não se aplica & não se aplica & Motivo:\allowbreak{} Depende do critério 2 & não se aplica \\
+9 & Sobreposição:\allowbreak{} unidade de conservação & verificado & MMA (CNUC); CKAN unidadesdeconservacao (dados.mma.gov.br) & polígonos das UCs (ponto onde esquemático) & Proteção integral:\allowbreak{} pendência; APA, ARIE e RPPN (uso sustentável) e ponto:\allowbreak{} indício & 03/\allowbreak{}11/\allowbreak{}2026 \\
+EUDR & Desmatamento após o corte (EUDR) & verificado & INPE (DETER e PRODES); WFS/\allowbreak{}arquivo TerraBrasilis (https:\allowbreak{}/\allowbreak{}/\allowbreak{}terrabrasilis.dpi.inpe.br) & polígonos de alerta DETER e incrementos PRODES & Alerta após 31/\allowbreak{}12/\allowbreak{}2020; PRODES confirma se cobertura $\geq$ 10\% & DETER 03/\allowbreak{}11/\allowbreak{}2026; PRODES 03/\allowbreak{}11/\allowbreak{}2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}

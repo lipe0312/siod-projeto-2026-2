@@ -2,7 +2,7 @@
 
 ## Context and Problem Statement
 
-O projeto faz um pré-diagnóstico com fontes abertas e, com elas, verifica 2 dos 9 critérios do relatório de qualificação do AgroBrasil+Sustentável (AB+S) por inteiro e 1 em parte. O AB+S é a qualificação oficial do MAPA e tem uma API pública que confirma um relatório pelo código de autenticidade (UUID), sem login e sem documentação. Nos testes de 13/10/2026, a API não validou o formato do código e respondeu 500 a um código malformado em um dos endpoints. É preciso decidir que papel o resultado oficial tem no projeto e como o projeto fala de conformidade sem assumir uma responsabilidade que não é dele.
+O projeto faz um pré-diagnóstico com fontes abertas e, com elas, verifica 6 dos 9 critérios do relatório de qualificação do AgroBrasil+Sustentável (AB+S) com fonte aberta (3, 4, 5, 6, 7 e 9; o 3, CAR, em parte) e mais o desmatamento após 31/12/2020 (EUDR). Ficam sem verificação os critérios 1, 2 e 8 (matriz em `pipeline/cobertura.py`). O AB+S é a qualificação oficial do MAPA e tem uma API pública que confirma um relatório pelo código de autenticidade (UUID), sem login e sem documentação. Nos testes de 13/10/2026, a API não validou o formato do código e respondeu 500 a um código malformado em um dos endpoints. É preciso decidir que papel o resultado oficial tem no projeto e como o projeto fala de conformidade sem assumir uma responsabilidade que não é dele.
 
 ## Considered Options
 
@@ -12,7 +12,7 @@ O projeto faz um pré-diagnóstico com fontes abertas e, com elas, verifica 2 do
 
 ## Decision Outcome
 
-Chosen option: "O AB+S é a referência, consultado sob demanda pelo UUID que o produtor apresenta, e o projeto só aponta indícios", because o projeto não tem fonte aberta para 6 dos 9 critérios e não pode afirmar o que não verificou. A consulta em massa foi rejeitada porque exigiria varredura de UUIDs numa API não documentada, e o resultado em lote só existe na API Serpro, que é paga e restrita a operadores financeiros.
+Chosen option: "O AB+S é a referência, consultado sob demanda pelo UUID que o produtor apresenta, e o projeto só aponta indícios", because o projeto não tem fonte aberta para 3 dos 9 critérios (1, 2 e 8) e não pode afirmar o que não verificou. A consulta em massa foi rejeitada porque exigiria varredura de UUIDs numa API não documentada, e o resultado em lote só existe na API Serpro, que é paga e restrita a operadores financeiros.
 
 Regras:
 
@@ -29,3 +29,5 @@ Regras:
 * Good, because cada relatório real comparado alimenta a matriz de concordância por critério, que mede a qualidade do pré-diagnóstico.
 * Bad, because o canal depende de o produtor emitir e entregar o relatório; não serve para acompanhar a carteira.
 * Bad, because a API não é documentada e pode mudar sem aviso; a estrutura de uma resposta válida ainda não é conhecida.
+
+Atualizado em 08/12/2026: contagem revisada (issue #52).

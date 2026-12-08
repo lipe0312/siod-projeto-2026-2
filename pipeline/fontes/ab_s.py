@@ -48,7 +48,7 @@ CRITERIOS = pd.DataFrame([
      "INCRA pelo CMR/FUNAI e IBGE 2022, combinados (pipeline/fontes/incra_quilombolas.py)", "verifica",
      "Base do INCRA (cadastro de 28/10/2026) e os territórios do IBGE de 31/07/2022 que o INCRA não tem (ADR 0016)"),
     (7, "Ambiental: embargos do IBAMA", "não", "VERIFICACAO_EMBARGOS_IBAMA", "IBAMA", "Conforme",
-     "IBAMA, CSV público (pipeline/fontes/ibama_embargos.py)", "verifica",
+     "IBAMA, termo de embargo do Portal de Dados Abertos (pipeline/fontes/ibama_embargos.py)", "verifica",
      "Por documento e, com o polígono do CAR, por sobreposição (pipeline/cruzamento.py)"),
     (8, "Sobreposição: CAR x SIGEF-GEO", "não", "VERIFICACAO_SOBREPOSICAO_GEO_CAR", "CAR e SIGEF-GEO",
      "Não conforme", "nenhuma", "não verifica", "Depende do critério 2"),
