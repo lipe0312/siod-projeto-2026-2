@@ -22,3 +22,5 @@ Da raiz do repositório:
 ```
 
 Cada um leva menos de 2 s. O teste `tests/test_evidencia_relatorio_final.py` roda as mesmas funções e falha se algum caso deixar de conferir (por exemplo, se uma mudança de regra do pré-diagnóstico alterar um estado).
+
+> **Limite desta evidência.** O "esperado" foi escrito por quem escreveu as regras, sobre geometria sintética. A tabela mostra que as regras se comportam como descritas; não mede acerto sobre imóveis reais (não há gabarito externo, ADR 0012). Cada caso confere um critério e o resultado geral da ficha.
