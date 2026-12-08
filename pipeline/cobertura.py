@@ -32,7 +32,7 @@ class Criterio:
     versao: str              # como a versão e a data são obtidas
     geometria: str
     condicao: str            # condição de sinalização (ou motivo, se não verificado)
-    fonte_lago: str | None = None   # nome da fonte em meta.carga, para a data da carga
+    fonte_lago: str | tuple[tuple[str, str], ...] | None = None  # SOB_DEMANDA, fonte ou ((rótulo, fonte), ...)   # nome da fonte em meta.carga, para a data da carga
 
 
 def _nome(n: int) -> str:
@@ -40,36 +40,44 @@ def _nome(n: int) -> str:
 
 
 def _motivo(n: int) -> str:
-    return str(ab_s.CRITERIOS.loc[ab_s.CRITERIOS["n"] == n, "observacao"].iloc[0])
+    return "Motivo: " + str(ab_s.CRITERIOS.loc[ab_s.CRITERIOS["n"] == n, "observacao"].iloc[0])
+
+
+_SITUACAO = {"verifica": VERIFICADO, "parcial": PARCIAL, "não verifica": NAO_VERIFICADO}
+
+
+def _situacao(n: int) -> str:
+    return _SITUACAO[str(ab_s.CRITERIOS.loc[ab_s.CRITERIOS["n"] == n, "cobertura_projeto"].iloc[0])]
 
 
 NA = "não se aplica"
+SOB_DEMANDA = "consulta sob demanda (SICAR)"
 
 MATRIZ: tuple[Criterio, ...] = (
-    Criterio(1, _nome(1), NAO_VERIFICADO, "INCRA (SNCR)", NA, NA, NA,
-             "Motivo: consulta pública do SNCR com hCaptcha, sem a situação cadastral; o CCIR trazido pelo produtor supre"),
-    Criterio(2, _nome(2), NAO_VERIFICADO, "SIGEF-GEO (INCRA)", NA, NA, NA,
-             "Motivo: SIGEF exige login gov.br e o acervo do INCRA está fora do ar; sem acesso aberto"),
-    Criterio(3, _nome(3), PARCIAL, "SICAR (SFB)", f"WFS {config.CAMADA_SICAR} (ADR 0007)",
+    Criterio(1, _nome(1), _situacao(1), "INCRA (SNCR)", NA, NA, NA,
+             _motivo(1)),
+    Criterio(2, _nome(2), _situacao(2), "SIGEF-GEO (INCRA)", NA, NA, NA,
+             _motivo(2)),
+    Criterio(3, _nome(3), _situacao(3), "SICAR (SFB)", f"WFS {config.CAMADA_SICAR} (ADR 0007)",
              "consulta sob demanda; data da consulta na ficha", "polígono do CAR consultado por UF",
              f"Status CA/SU: pendência; PE/notifica: indício; {_fracoes()}. Vínculo CAR-SNCR não verificado",
-             None),
-    Criterio(4, _nome(4), VERIFICADO, "MTE (Lista Suja)", "PDF oficial do MTE", "data \"Cadastro atualizado em\" do PDF",
+             SOB_DEMANDA),
+    Criterio(4, _nome(4), _situacao(4), "MTE (Lista Suja)", "PDF oficial do MTE", "data \"Cadastro atualizado em\" do PDF",
              "nenhuma (só documento, por HMAC)", "Documento pseudonimizado consta na lista: pendência", "mte_lista_suja"),
-    Criterio(5, _nome(5), VERIFICADO, "FUNAI", f"WFS {config.CAMADA_FUNAI_TIS}", "data da carga no lago (meta.carga)",
+    Criterio(5, _nome(5), _situacao(5), "FUNAI", f"WFS {config.CAMADA_FUNAI_TIS}", "data da carga no lago (meta.carga)",
              "polígonos das terras indígenas", "Sobreposição com o CAR: pendência (fração do CAR; ADR 0014)",
              "funai_terras_indigenas"),
-    Criterio(6, _nome(6), VERIFICADO, "INCRA (via CMR/FUNAI) e IBGE 2022",
+    Criterio(6, _nome(6), _situacao(6), "INCRA (via CMR/FUNAI) e IBGE 2022",
              f"WFS {config.CAMADA_INCRA_QUILOMBOLAS}; IBGE Censo {config.QUILOMBOLAS_DATA_REFERENCIA[:4]}",
              f"carga no lago; IBGE em {config.QUILOMBOLAS_DATA_REFERENCIA}", "polígonos de territórios quilombolas",
              "Sobreposição com o CAR: pendência; em estudo, título anulado ou fase em branco: indício (ADR 0016)",
              "incra_quilombolas"),
-    Criterio(7, _nome(7), VERIFICADO, "IBAMA", "termo de embargo (Portal de Dados Abertos)",
+    Criterio(7, _nome(7), _situacao(7), "IBAMA", "termo de embargo (Portal de Dados Abertos)",
              "data da carga no lago (meta.carga)", "polígono, coordenada ou documento do embargo",
              f"Embargo por documento ou sobreposição: pendência; {_fracoes()}", "ibama_embargos"),
-    Criterio(8, _nome(8), NAO_VERIFICADO, "CAR e SIGEF-GEO", NA, NA, NA,
-             "Motivo: depende do critério 2, que não é verificável"),
-    Criterio(9, _nome(9), VERIFICADO, "MMA (CNUC)", f"CKAN {config.CNUC_CONJUNTO} (dados.mma.gov.br)",
+    Criterio(8, _nome(8), _situacao(8), "CAR e SIGEF-GEO", NA, NA, NA,
+             _motivo(8)),
+    Criterio(9, _nome(9), _situacao(9), "MMA (CNUC)", f"CKAN {config.CNUC_CONJUNTO} (dados.mma.gov.br)",
              "recurso do CKAN e data da carga no lago", "polígonos das UCs (ponto onde esquemático)",
              "Proteção integral: pendência; " + "APA, ARIE e RPPN (uso sustentável) e ponto: indício",
              "mma_unidades_conservacao"),
@@ -77,22 +85,31 @@ MATRIZ: tuple[Criterio, ...] = (
              f"WFS/arquivo TerraBrasilis ({config.URL_TERRABRASILIS})", "data da carga no lago; ano do PRODES",
              "polígonos de alerta DETER e incrementos PRODES",
              f"Alerta após {config.DATA_CORTE_EUDR[8:]}/{config.DATA_CORTE_EUDR[5:7]}/{config.DATA_CORTE_EUDR[:4]}; "
-             f"PRODES confirma se cobertura ≥ {config.PRODES_LIMIAR_CONFIRMACAO:.0%}", "inpe_deter"),
+             f"PRODES confirma se cobertura ≥ {config.PRODES_LIMIAR_CONFIRMACAO:.0%}",
+             (("DETER", "inpe_deter"), ("PRODES", "inpe_prodes"))),
 )
 
 TITULOS = ("AB+S", "Critério", "Situação", "Fonte", "Camada ou URL", "Versão e data", "Geometria", "Condição ou motivo",
            "Data da carga")
 
 
+def _carga(fonte_lago, datas: dict[str, str]) -> str:
+    if fonte_lago == SOB_DEMANDA:
+        return SOB_DEMANDA
+    pares = fonte_lago if isinstance(fonte_lago, tuple) else (("", fonte_lago or ""),)
+    partes = [(f"{r} " if r else "") + (datas.get(f) or "não disponível localmente") for r, f in pares]
+    return "; ".join(partes)
+
+
 def linhas(datas: dict[str, str] | None = None) -> list[tuple[str, ...]]:
-    """Uma tupla de texto por critério; `datas` mapeia fonte_lago -> data da carga."""
+    """Uma tupla de texto por critério; `datas` mapeia fonte do lago -> texto da data (ou "última carga falhou em …")."""
     datas = datas or {}
     saida = []
     for c in MATRIZ:
         if c.situacao == NAO_VERIFICADO:
             carga = NA
         else:
-            carga = datas.get(c.fonte_lago or "") or "não disponível localmente"
+            carga = _carga(c.fonte_lago, datas)
         saida.append((str(c.n) if c.n else "EUDR", c.nome, c.situacao, c.fonte, c.camada, c.versao, c.geometria,
                       c.condicao, carga))
     return saida

@@ -29,3 +29,5 @@ Regras:
 * Good, because cada relatório real comparado alimenta a matriz de concordância por critério, que mede a qualidade do pré-diagnóstico.
 * Bad, because o canal depende de o produtor emitir e entregar o relatório; não serve para acompanhar a carteira.
 * Bad, because a API não é documentada e pode mudar sem aviso; a estrutura de uma resposta válida ainda não é conhecida.
+
+Atualizado em 08/12/2026: contagem revisada (issue #52).

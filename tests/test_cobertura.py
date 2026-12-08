@@ -34,11 +34,44 @@ def test_data_ausente_e_texto_explicito():
     assert any(l[-1] == "03/11/2026" for l in com)
 
 
-def test_script_gera_md_e_tex(tmp_path):
+def carregar_script():
     spec = importlib.util.spec_from_file_location("matriz03", SCRIPT)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    linhas = cobertura.linhas({})
-    assert m.markdown(linhas).count("\n| ") >= 10
-    t = m.tex(linhas)
-    assert r"\toprule" in t and r"\bottomrule" in t and "tabularx" in t
+    return m
+
+
+def test_situacao_vem_de_cobertura_projeto():
+    esperado = {"verifica": cobertura.VERIFICADO, "parcial": cobertura.PARCIAL, "não verifica": cobertura.NAO_VERIFICADO}
+    for _, r in ab_s.CRITERIOS.iterrows():
+        c = next(c for c in cobertura.MATRIZ if c.n == r["n"])
+        assert c.situacao == esperado[r["cobertura_projeto"]]
+
+
+def test_eudr_separa_deter_e_prodes_e_car_e_sob_demanda():
+    linhas = {l[0]: l for l in cobertura.linhas({"inpe_deter": "03/11/2026", "inpe_prodes": "04/11/2026"})}
+    assert linhas["EUDR"][-1] == "DETER 03/11/2026; PRODES 04/11/2026"
+    assert linhas["3"][-1] == "consulta sob demanda (SICAR)"
+
+
+def test_latex_escapa_caracteres_especiais():
+    m = carregar_script()
+    assert m.latex("a_b {x} $ ~ ^ & % # \\") == (
+        r"a\_\allowbreak{}b \{x\} \$ \textasciitilde{} \textasciicircum{} \& \% \# \textbackslash{}")
+
+
+def test_datas_so_de_carga_ok(lago_temporario, monkeypatch):
+    import pandas as pd
+    m = carregar_script()
+    d = pd.DataFrame({"fonte": ["a", "a", "b"], "status": ["ok", "erro", "ok"],
+                      "iniciada_em": pd.to_datetime(["2026-11-01", "2026-11-05", "2026-11-02"])})
+    monkeypatch.setattr(m.lago, "ler_ou_none", lambda *a, **k: d)
+    assert m.datas_das_cargas() == {"a": "última carga falhou em 05/11/2026", "b": "02/11/2026"}
+
+
+def test_script_gera_md_e_tex(tmp_path):
+    m = carregar_script()
+    m.main(tmp_path)
+    md, tex = (tmp_path / "matriz_cobertura.md").read_text(), (tmp_path / "matriz_cobertura.tex").read_text()
+    assert md.count("\n| ") >= 10
+    assert r"\toprule" in tex and r"\bottomrule" in tex and "tabularx" in tex

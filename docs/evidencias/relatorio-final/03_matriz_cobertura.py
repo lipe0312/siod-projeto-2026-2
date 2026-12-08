@@ -10,27 +10,36 @@ RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ))
 
 from pipeline import cobertura  # noqa: E402
+from pipeline.armazenamento import lago  # noqa: E402
 
 SAIDA = Path(__file__).resolve().parent / "saida"
 
 
 def datas_das_cargas() -> dict[str, str]:
+    """Data da última carga bem-sucedida (status "ok") por fonte; se a última falhou, avisa."""
     try:
-        from pipeline.armazenamento import lago
         d = lago.ler_ou_none("meta.carga", colunas=["fonte", "iniciada_em", "status"])
-    except Exception:
+    except FileNotFoundError:
         return {}
     if d is None or d.empty:
         return {}
-    ult = d.groupby("fonte")["iniciada_em"].max()
-    return {f: m.strftime("%d/%m/%Y") for f, m in ult.items()}
+    saida = {}
+    for fonte, g in d.sort_values("iniciada_em").groupby("fonte"):
+        ultima = g.iloc[-1]
+        if ultima["status"] == "ok":
+            saida[fonte] = ultima["iniciada_em"].strftime("%d/%m/%Y")
+        else:
+            saida[fonte] = f"última carga falhou em {ultima['iniciada_em'].strftime('%d/%m/%Y')}"
+    return saida
+
+
+LATEX = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "$": r"\$", "&": r"\&", "%": r"\%", "#": r"\#",
+         "_": r"\_\allowbreak{}", "/": r"/\allowbreak{}", ":": r":\allowbreak{}", "-": r"-\allowbreak{}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}", "≥": r"$\geq$", "<": r"$<$"}
 
 
 def latex(texto: str) -> str:
-    for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("≥", r"$\geq$"),
-                 ("<", r"$<$")):
-        texto = texto.replace(a, b)
-    return texto
+    """Escapa em uma passada só (trocas em sequência reescapariam as barras já inseridas)."""
+    return "".join(LATEX.get(c, c) for c in texto)
 
 
 def markdown(linhas) -> str:
@@ -51,19 +60,19 @@ def tex(linhas) -> str:
         r"% Gerado por docs/evidencias/relatorio-final/03_matriz_cobertura.py; não editar à mão.",
         r"\begin{table}[htbp]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
         r"\caption{Cobertura dos critérios do AgroBrasil+Sustentável pelo AgroValid}",
-        r"\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.2cm}l"
-        r">{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}"
-        r">{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}",
+        r"\begin{tabularx}{\textwidth}{@{}p{0.9cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.4cm}"
+        r">{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}"
+        r">{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}@{}}",
         r"\toprule", " & ".join(r"\textbf{%s}" % latex(c) for c in cab) + r" \\", r"\midrule",
         *corpo, r"\bottomrule", r"\end{tabularx}", r"\end{table}", ""])
 
 
-def main():
+def main(saida: Path = SAIDA):
     linhas = cobertura.linhas(datas_das_cargas())
-    SAIDA.mkdir(exist_ok=True)
-    (SAIDA / "matriz_cobertura.md").write_text(markdown(linhas), encoding="utf-8")
-    (SAIDA / "matriz_cobertura.tex").write_text(tex(linhas), encoding="utf-8")
-    print(f"{len(linhas)} linhas gravadas em {SAIDA}")
+    saida.mkdir(exist_ok=True)
+    (saida / "matriz_cobertura.md").write_text(markdown(linhas), encoding="utf-8")
+    (saida / "matriz_cobertura.tex").write_text(tex(linhas), encoding="utf-8")
+    print(f"{len(linhas)} linhas gravadas em {saida}")
 
 
 if __name__ == "__main__":
