@@ -23,12 +23,12 @@ COMANDO = ".venv/bin/python -m pipeline.prediagnostico"
 # situação → (ícone, classe do selo, nome escrito). Cor nunca sozinha (DESIGN.md §2).
 SITUACAO = {
     "pendência": ("pend", "st-pend", "Pendência"), "indício": ("indi", "st-indi", "Indício"),
-    "sem ocorrência": ("sem", "st-sem", "Sem ocorrência"), "não verificado": ("nao", "st-nao", "Não verificado"),
+    "sem ocorrência": ("sem", "st-nao", "Sem ocorrência"), "não verificado": ("nao", "st-nao", "Não verificado"),
     "inconclusivo": ("inco", "st-inco", "Inconclusivo"), "com pendência": ("pend", "st-pend", "Com pendência"),
     "com indício": ("indi", "st-indi", "Com indício"),
-    "sem pendência nas fontes verificadas": ("sem", "st-sem", "Sem pendência nas fontes verificadas"),
+    "sem pendência nas fontes verificadas": ("sem", "st-nao", "Sem pendência nas fontes verificadas"),
 }
-BLOQUEIA = {"sim": ("sim", "bloqueia"), "talvez": ("talvez", "pode bloquear"), "não": ("nao", "não bloqueia")}
+BLOQUEIA = {"sim": ("sim", "pode impedir"), "talvez": ("talvez", "a conferir"), "não": ("nao", "sem indício")}
 # Rótulos do mapa por critério (as letras que o SVG da ficha escreve sobre cada evidência).
 LETRAS = {"embargo": (("embargos", "E"),), "desmatamento": (("alertas", "A"), ("prodes", "P")),
           "desmatamento_resto": (("alertas_resto", "AR"), ("prodes_resto", "PR")),
@@ -223,7 +223,7 @@ def veredito(ficha: dict) -> str:
         eudr = any((c.get("bloqueia") or {}).get("eudr") == "sim" for c in cartoes)
         alvo = ("o crédito rural e a venda sob a EUDR" if cred and eudr else "o crédito rural" if cred
                 else "a venda sob a EUDR" if eudr else None)
-        frase = (f"{_plural(pend, 'pendência', 'pendências')} {'impede' if pend == 1 else 'impedem'} {alvo}" if alvo
+        frase = (f"{_plural(pend, 'pendência', 'pendências')} {'pode' if pend == 1 else 'podem'} impedir {alvo} (confirmar na fonte oficial)" if alvo
                  else f"{_plural(pend, 'pendência', 'pendências')} {'pode' if pend == 1 else 'podem'} impedir o "
                       "crédito rural ou a venda sob a EUDR")
         if indi:
@@ -277,13 +277,13 @@ def _eixo(ficha: dict, chave: str, titulo: str, feminino: bool) -> str:
         talvez = [c for c in plano if (c.get("bloqueia") or {}).get(chave) == "talvez"]
         if sim:
             icone, cor = "pend", "st-pend"
-            texto = f"{'Bloqueada' if feminino else 'Bloqueado'}: {_plural(len(sim), 'motivo', 'motivos')}"
+            texto = f"Pendência que pode impedir: {_plural(len(sim), 'motivo', 'motivos')}"
         elif talvez:
             icone, cor, texto = "indi", "st-indi", f"Conferir: {_plural(len(talvez), 'ponto', 'pontos')}"
         elif _faltam(ficha):
-            icone, cor, texto = "nao", "st-nao", f"Sem bloqueio {_ressalva(_faltam(ficha))}"
+            icone, cor, texto = "nao", "st-nao", f"Nenhum indício {_ressalva(_faltam(ficha))}"
         else:
-            icone, cor, texto = "sem", "st-sem", "Sem bloqueio nas fontes verificadas"
+            icone, cor, texto = "sem", "st-nao", "Nenhum indício nas fontes consultadas"
     return (f'<div class="eixo {cor}">{_ico(icone)}<div><small>{_t(titulo)}</small><b>{_t(texto)}</b></div></div>')
 
 
@@ -385,7 +385,7 @@ def _cartao(ficha: dict, i: int, c: dict) -> str:
     return f"""<li class="cartao" id="{ident}" aria-labelledby="{ident}-t">
   <div class="cartao-h">{_selo(situacao, f'<span class="chips">{chips}</span>')}<h3 id="{ident}-t">{_t(c.get("criterio"))}</h3></div>
   <dl class="cartao-d">
-    <div><dt>O que bloqueia</dt><dd><ul class="imps">{impactos}</ul></dd></div>
+    <div><dt>O que pode impedir</dt><dd><ul class="imps">{impactos}</ul></dd></div>
     <div><dt>Por quê</dt><dd>{_t(c.get("por_que"))}</dd></div>
     <div><dt>Evidência</dt><dd>{_t(_datas_br(c.get("evidencia")))}
       <span class="no-mapa"><a class="leva" href="#mapa" data-rot="{escape(" ".join(letra for _, letra in LETRAS.get(c.get("chave", ""), ())))}"><span>Ver no mapa</span>{_ico("arrow", "ico seta")}</a>{_no_mapa(ficha, c.get("chave", ""))}</span></dd></div>
@@ -415,7 +415,7 @@ def _plano(ficha: dict) -> str:
         n = str(len(plano))
     return f"""<section class="bloco" id="plano" aria-labelledby="t-plano">
   <div class="bloco-h"><h2 id="t-plano">Plano de ação</h2><span class="conta">{n}</span></div>
-  <p class="mu apoio">Primeiro o que bloqueia crédito rural e venda sob a EUDR; depois o que bloqueia um dos dois; por
+  <p class="mu apoio">Primeiro o que pode impedir crédito rural e venda sob a EUDR; depois o que pode impedir um dos dois; por
     último os indícios a conferir.</p>
   {corpo}
 </section>"""

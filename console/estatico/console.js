@@ -8,7 +8,7 @@
   var ETAPAS = ['SICAR', 'PRODES da UF', 'IBAMA', 'DETER', 'Lista Suja', 'Áreas protegidas'];
   var SITUACAO = {
     'com pendência': ['pend', 'st-pend'], 'com indício': ['indi', 'st-indi'],
-    'sem pendência nas fontes verificadas': ['sem', 'st-sem'], 'inconclusivo': ['inco', 'st-inco']
+    'sem pendência nas fontes verificadas': ['sem', 'st-nao'], 'inconclusivo': ['inco', 'st-inco']
   };
   var ICONE_ETAPA = { ok: 'sem', inco: 'inco', nao: 'nao', vai: 'loader', espera: 'nao' };
   var NOME_ESTADO = { ok: 'consultado', inco: 'sem resposta ou dado incompleto', nao: 'não cruzado' };

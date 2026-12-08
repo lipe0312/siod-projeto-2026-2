@@ -8,9 +8,9 @@ import shapely
 from pipeline import config, plano_de_acao, vetor
 from pipeline.fontes import sicar
 
-COR_SITUACAO = {"pendência": "pend", "indício": "ind", "sem ocorrência": "ok", "não verificado": "nv",
+COR_SITUACAO = {"pendência": "pend", "indício": "ind", "sem ocorrência": "nv", "não verificado": "nv",
                 "inconclusivo": "inc", "com pendência": "pend", "com indício": "ind",
-                "sem pendência nas fontes verificadas": "ok"}
+                "sem pendência nas fontes verificadas": "nv"}  # nunca verde: triagem preliminar
 
 SIMBOLO = {"pendência": "✕", "indício": "!", "sem ocorrência": "✓", "não verificado": "?", "inconclusivo": "…"}
 NOME_BIOMA = {"amazonia": "Amazônia", "caatinga": "Caatinga", "cerrado": "Cerrado", "mata_atlantica": "Mata Atlântica",
@@ -24,9 +24,9 @@ PROTEGIDAS = (("terra_indigena", "T", "var(--ti)"), ("quilombola", "Q", "var(--t
               ("unidade_conservacao", "U", "var(--uc)"))
 
 EXPLICACAO = [
-    ("pendência", "Encontrada numa fonte oficial e impede crédito rural ou venda sob a EUDR."),
+    ("pendência", "Encontrada numa fonte oficial; pode impedir crédito rural ou venda sob a EUDR (confirmar na fonte oficial)."),
     ("indício", "Algo foi encontrado, mas precisa de conferência antes de virar pendência."),
-    ("sem ocorrência", "A fonte foi consultada e não há nada contra o imóvel."),
+    ("sem ocorrência", "Nenhum indício nas fontes consultadas; não é atestado de conformidade."),
     ("não verificado", "Não há fonte aberta integrada; nunca é lido como “conforme”."),
     ("inconclusivo", "Falta uma entrada (o CAR não foi localizado) ou a fonte não respondeu; nunca é lido como "
                      "“sem ocorrência”."),
@@ -482,8 +482,8 @@ def plano_e_o_que_falta(blocos: dict) -> str:
                                  'atestado de conformidade: veja o que falta abaixo.</p>')
     faltas = [[_td(escape(i["entrada"])), _td(escape(i["destrava"])), _td(escape(i["quem"])),
                _td(_link(i["onde"], i["link"]))] for i in blocos["o_que_falta"]]
-    return f"""<section class="card"><h2>Plano de ação</h2><p class="mut">Primeiro o que bloqueia crédito rural e venda
-sob a EUDR; depois o que bloqueia um dos dois; por último os indícios a conferir.</p>{plano}</section>
+    return f"""<section class="card"><h2>Plano de ação</h2><p class="mut">Primeiro o que pode impedir crédito rural e venda
+sob a EUDR; depois o que pode impedir um dos dois; por último os indícios a conferir.</p>{plano}</section>
 <section class="card"><h2>O que falta para fechar o diagnóstico</h2><p class="mut">Critério não verificado ou
 inconclusivo não é &ldquo;sem ocorrência&rdquo;: estas entradas destravam a verificação.</p>{_tabela(
         ["Entrada que falta", "Destrava", "Quem traz", "Onde obter"], faltas, "Nenhuma entrada faltando.")}</section>"""

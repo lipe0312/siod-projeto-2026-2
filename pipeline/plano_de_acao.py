@@ -97,8 +97,8 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
     enc = criterio["encaminhamento"]
     est = orgao_estadual(uf)
     if tipo == "car_irregular":
-        return dict(por_que=f"CAR cancelado ou suspenso: o crédito rural é vedado ({NORMA_MCR}); o CAR em situação "
-                            "irregular também pesa na legalidade da produção "
+        return dict(por_que=f"CAR cancelado ou suspenso: o crédito rural é vedado ({NORMA_MCR}); o CAR com situação "
+                            "cancelada ou suspensa também pesa na legalidade da produção "
                             f"({_legalidade('a) e (b', 'uso da terra e proteção ambiental')}).",
                     bloqueia={"credito": SIM, "eudr": TALVEZ}, **est, prazo_ou_condicao=None,
                     passos=[_passo("técnico", enc, est["orgao"], est["link"]),
@@ -116,7 +116,7 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                             _passo("órgão", "Analisar a resposta às notificações.", est["orgao"], est["link"])])
     if tipo == "embargo":
         return dict(por_que=f"Embargo ativo do IBAMA dentro do imóvel: o crédito rural é vedado ({NORMA_MCR}); a "
-                            "produção de área embargada não atende à legislação ambiental "
+                            "produção de área embargada indica possível desacordo com a legislação ambiental "
                             f"({_legalidade('b', 'proteção ambiental')}).",
                     bloqueia={"credito": SIM, "eudr": SIM}, orgao="IBAMA", link=IBAMA,
                     prazo_ou_condicao="O desembargo depende da regularização da área.",
@@ -126,8 +126,8 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                             _passo("órgão", "Julgar o processo e, regularizada a área, levantar o embargo.", "IBAMA",
                                    IBAMA)])
     if tipo == "desmatamento":
-        return dict(por_que=f"Desmatamento após 31/12/2020 confirmado pelo PRODES: a produção que sai dessa área não "
-                            f"atende à EUDR ({NORMA_EUDR_DESMATAMENTO}), mesmo com autorização. Sem autorização de "
+        return dict(por_que=f"Desmatamento após 31/12/2020 confirmado pelo PRODES: a produção que sai dessa área "
+                            f"indica possível desacordo com a EUDR ({NORMA_EUDR_DESMATAMENTO}), mesmo com autorização. Sem autorização de "
                             "supressão, é também infração ambiental, que pode levar a embargo e à vedação do crédito "
                             f"({NORMA_MCR}).",
                     bloqueia={"credito": TALVEZ, "eudr": SIM}, **est,
@@ -139,7 +139,7 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                                               "EUDR.", "EUDR", EUDR)])
     if tipo == "desmatamento_indicio":
         return dict(por_que=f"Alerta DETER ainda não confirmado pelo PRODES (ou PRODES de 2021, com data incerta diante "
-                            f"do corte): se confirmado, a produção da área não atende à EUDR "
+                            f"do corte): se confirmado, a produção da área indica possível desacordo com a EUDR "
                             f"({NORMA_EUDR_DESMATAMENTO}).",
                     bloqueia={"credito": NAO, "eudr": TALVEZ}, **est,
                     prazo_ou_condicao="Data de corte da EUDR: 31/12/2020.",
@@ -165,7 +165,7 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                                                "houver.", "MTE", MTE)])
     if tipo in ("terra_indigena", "terra_indigena_estudo"):
         pend = tipo == "terra_indigena"
-        return dict(por_que=("Sobreposição com terra indígena: impede a qualificação no " if pend else
+        return dict(por_que=("Sobreposição com terra indígena: pode impedir a qualificação no " if pend else
                              "Terra indígena em estudo sobre o imóvel: pode impedir a qualificação no ")
                             + f"{NORMA_ABS} e pesa na legalidade da produção "
                             f"({_legalidade('d) e (g', 'direitos de terceiros e consentimento livre, prévio e informado')}).",
@@ -175,7 +175,7 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                                    SICAR)])
     if tipo in ("quilombola", "quilombola_estudo"):
         pend = tipo == "quilombola"
-        return dict(por_que=("Sobreposição com território quilombola delimitado: impede a qualificação no " if pend else
+        return dict(por_que=("Sobreposição com território quilombola delimitado: pode impedir a qualificação no " if pend else
                              "Território quilombola em estudo ou sem fase: pode impedir a qualificação no ")
                             + f"{NORMA_ABS} e pesa na legalidade da produção "
                             f"({_legalidade('a) e (d', 'uso da terra e direitos de terceiros')}).",

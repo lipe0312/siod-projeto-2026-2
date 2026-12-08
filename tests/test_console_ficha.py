@@ -163,9 +163,9 @@ def test_sem_pendencia_com_criterio_sem_verificacao_nao_fica_verde():
     gravar("f6", ficha, html=None)
     _, html = tela_de("f6")
     texto = unescape(html)
-    assert "Sem bloqueio nas fontes verificadas; 2 critérios sem verificação" in texto
+    assert "Nenhum indício nas fontes verificadas; 2 critérios sem verificação" in texto
     assert '<div class="carimbo st-nao"' in texto and "st-sem" not in texto.split('id="plano"')[0]
-    assert "<b>Sem bloqueio nas fontes verificadas</b>" not in texto
+    assert "<b>Nenhum indício nas fontes consultadas</b>" not in texto
 
 
 def test_svg_com_style_animate_ou_evento_colado_e_descartado_e_documento_mascarado():

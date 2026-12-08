@@ -10,7 +10,7 @@ Do ponto de vista do produtor (o cruzamento.py parte do embargo ou do alerta). P
 - terras indígenas (FUNAI), territórios quilombolas (INCRA, pelo CMR/FUNAI, e IBGE 2022) e unidades de conservação (CNUC): sobreposição com o CAR;
 - demais critérios do AB+S (1, 2 e 8): "não verificado", nunca "conforme".
 
-Situação de cada critério: pendência (impede crédito ou venda sob a EUDR), indício (precisa de conferência),
+Situação de cada critério: pendência (pode impedir crédito ou venda sob a EUDR; confirmar na fonte oficial), indício (precisa de conferência),
 sem ocorrência (nada encontrado nas fontes verificadas), não verificado (sem fonte aberta) ou inconclusivo (falta
 entrada, como o CAR não localizado, ou a fonte não respondeu). Dado incompleto nunca vira "sem ocorrência" (ADR 0013). O resultado é um pré-diagnóstico com a evidência de cada pendência, não um
 atestado de conformidade.
@@ -50,7 +50,7 @@ ENCAMINHAMENTO = {
     "embargo": "Consultar o termo de embargo no IBAMA (número e série do TAD) e o processo. O crédito rural é vedado "
                "com embargo ativo (MCR, Seção 2-9); o desembargo depende da regularização da área.",
     "desmatamento": "Verificar se a supressão teve autorização (ASV). Mesmo autorizada, área desmatada após "
-                    "31/12/2020 não atende à EUDR para a produção que sai dela.",
+                    "31/12/2020 indica possível desacordo com a EUDR para a produção que sai dela.",
     "desmatamento_indicio": "Conferir em imagem de satélite e com o produtor; o alerta ainda não foi confirmado pelo "
                             "PRODES.",
     "desmatamento_resto": "Fora da área declarada: conferir se a supressão teve autorização (ASV), porque desmatamento "
@@ -59,11 +59,11 @@ ENCAMINHAMENTO = {
     "lista_suja": "O crédito rural é vedado enquanto o empregador constar no Cadastro (MCR, Seção 2-9). Conferir a "
                   "situação no MTE.",
     "nao_verificado": "Conferir no relatório do AgroBrasil+Sustentável do produtor.",
-    "terra_indigena": "Sobreposição com terra indígena impede a qualificação no AgroBrasil+Sustentável. Conferir o "
+    "terra_indigena": "Sobreposição com terra indígena pode impedir a qualificação no AgroBrasil+Sustentável. Conferir o "
                       "limite do CAR com o da terra indígena (FUNAI) e retificar o CAR se a sobreposição for erro de "
                       "desenho.",
     "terra_indigena_estudo": "Terra indígena ainda em estudo: conferir na FUNAI a situação do processo e o limite.",
-    "quilombola": "Sobreposição com território quilombola delimitado impede a qualificação no AgroBrasil+Sustentável. "
+    "quilombola": "Sobreposição com território quilombola delimitado pode impedir a qualificação no AgroBrasil+Sustentável. "
                   "Conferir o limite com o INCRA (a base aberta é a do IBGE de 31/07/2022).",
     "quilombola_estudo": "Território quilombola em estudo técnico, com título anulado ou sem fase informada: conferir no "
                          "INCRA a situação e o limite.",
