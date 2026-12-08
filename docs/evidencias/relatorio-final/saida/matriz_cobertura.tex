@@ -1,0 +1,23 @@
+% Gerado por docs/evidencias/relatorio-final/03_matriz_cobertura.py; não editar à mão.
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Cobertura dos critérios do AgroBrasil+Sustentável pelo AgroValid}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.2cm}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+\textbf{AB+S} & \textbf{Critério} & \textbf{Situação} & \textbf{Fonte e camada} & \textbf{Geometria} & \textbf{Condição ou motivo} & \textbf{Carga} \\
+\midrule
+1 & Fundiária: dados cadastrais & não verificado & INCRA (SNCR); não se aplica & não se aplica & Motivo: consulta pública do SNCR com hCaptcha, sem a situação cadastral; o CCIR trazido pelo produtor supre & não se aplica \\
+2 & Fundiária: dados geoespaciais & não verificado & SIGEF-GEO (INCRA); não se aplica & não se aplica & Motivo: SIGEF exige login gov.br e o acervo do INCRA está fora do ar; sem acesso aberto & não se aplica \\
+3 & Ambiental: CAR & parcial & SICAR (SFB); WFS sicar:sicar\_imoveis\_{uf} (ADR 0007) & polígono do CAR consultado por UF & Status CA/SU: pendência; PE/notifica: indício; CAR principal se fração do objeto no CAR $\geq$ 0,50; tangente se $<$ 0,05 e largura $<$ 30 m. Vínculo CAR-SNCR não verificado & não disponível localmente \\
+4 & Trabalhista: Lista Suja & verificado & MTE (Lista Suja); PDF oficial do MTE & nenhuma (só documento, por HMAC) & Documento pseudonimizado consta na lista: pendência & 03/11/2026 \\
+5 & Sobreposição: terras indígenas & verificado & FUNAI; WFS Funai:tis\_poligonais & polígonos das terras indígenas & Sobreposição com o CAR: pendência (fração do CAR; ADR 0014) & 03/11/2026 \\
+6 & Sobreposição: área quilombola & verificado & INCRA (via CMR/FUNAI) e IBGE 2022; WFS CMR-PUBLICO:lim\_quilombolas\_a; IBGE Censo 2022 & polígonos de territórios quilombolas & Sobreposição com o CAR: pendência; em estudo, título anulado ou fase em branco: indício (ADR 0016) & 03/11/2026 \\
+7 & Ambiental: embargos do IBAMA & verificado & IBAMA; termo de embargo (Portal de Dados Abertos) & polígono, coordenada ou documento do embargo & Embargo por documento ou sobreposição: pendência; CAR principal se fração do objeto no CAR $\geq$ 0,50; tangente se $<$ 0,05 e largura $<$ 30 m & 03/11/2026 \\
+8 & Sobreposição: CAR x SIGEF-GEO & não verificado & CAR e SIGEF-GEO; não se aplica & não se aplica & Motivo: depende do critério 2, que não é verificável & não se aplica \\
+9 & Sobreposição: unidade de conservação & verificado & MMA (CNUC); CKAN unidadesdeconservacao (dados.mma.gov.br) & polígonos das UCs (ponto onde esquemático) & Proteção integral: pendência; APA, ARIE e RPPN (uso sustentável) e ponto: indício & 03/11/2026 \\
+EUDR & Desmatamento após o corte (EUDR) & verificado & INPE (DETER e PRODES); WFS/arquivo TerraBrasilis (https://terrabrasilis.dpi.inpe.br) & polígonos de alerta DETER e incrementos PRODES & Alerta após 31/12/2020; PRODES confirma se cobertura $\geq$ 10\% & 03/11/2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}
