@@ -16,7 +16,7 @@ from test_prediagnostico import DENTRO, alertas, car, diagnosticar, embargos, li
 
 # Termos de veredito que o texto visível não pode ter (regex, sem diferenciar maiúsculas).
 TERMOS_PROIBIDOS = (r"conforme", r"irregular", r"bloquead", r"\baprovad", r"\breprovad", r"\baptos?\b",
-                    r"\bimpede", r"não atende")
+                    r"\bimpede", r"não atende", r"vedad")
 # "conforme" só vale negado: "nunca é lido como “conforme”", "nunca lidos como conformes".
 NEGADO = re.compile(r"\b(nunca|não)\b[^.<]{0,40}conformes?", re.IGNORECASE)
 
