@@ -1037,12 +1037,16 @@ def confirmar_alertas(alertas: pd.DataFrame, prodes: pd.DataFrame,
     não confirmado: nenhuma das duas, com o alerta num ano PRODES já publicado;
     aguardando consolidação: nenhuma das duas, com o alerta depois de 31/07 do último ano publicado.
 
+    Devolve também as frações cobertas (posterior e anterior) e `uuids_prodes_posterior`: os `uuid` dos incrementos
+    com imagem na data do alerta ou depois que o intersectam, separados por ";" (vazio se `prodes` não tem `uuid`).
+
     `ultimo_ano`: último ano PRODES publicado. Sem ele, vale o maior ano presente em `prodes`, o que só serve quando
     `prodes` cobre uma área grande (num recorte pequeno, um ano publicado pode não ter polígono nenhum).
     """
     pg = [vetor.tornar_valida(g) for g in shapely.from_wkt(prodes["geometria_wkt"].to_numpy())]
     datas_prodes = prodes["data_imagem"].to_numpy()
     anos_prodes = prodes["ano_prodes"].to_numpy()
+    uuids = prodes["uuid"].to_numpy() if "uuid" in prodes.columns else [None] * len(prodes)
     fim_ultimo_ano = pd.Timestamp(f"{int(ultimo_ano or prodes['ano_prodes'].max())}-07-31")
     arvore = STRtree(pg)
     linhas = []
@@ -1051,20 +1055,23 @@ def confirmar_alertas(alertas: pd.DataFrame, prodes: pd.DataFrame,
         area = area_km2(g)
         if area == 0:
             linhas.append({"area_alerta_km2": 0.0, "fracao_prodes_posterior": None, "fracao_prodes_anterior": None,
-                           "anos_prodes": "", "situacao": "geometria sem área"})
+                           "anos_prodes": "", "uuids_prodes_posterior": "", "situacao": "geometria sem área"})
             continue
-        depois, antes, anos = [], [], set()
+        depois, antes, anos, ids = [], [], set(), []
         for i in arvore.query(g, predicate="intersects"):
             inter = g.intersection(pg[i])
             if datas_prodes[i] >= d:
                 depois.append(inter)
                 anos.add(int(anos_prodes[i]))
+                if isinstance(uuids[i], str) and uuids[i]:
+                    ids.append(uuids[i])
             else:
                 antes.append(inter)
         f_depois = area_km2(shapely.union_all(depois)) / area if depois else 0.0
         f_antes = area_km2(shapely.union_all(antes)) / area if antes else 0.0
         linhas.append({"area_alerta_km2": area, "fracao_prodes_posterior": f_depois, "fracao_prodes_anterior": f_antes,
                        "anos_prodes": ";".join(map(str, sorted(anos))),
+                       "uuids_prodes_posterior": ";".join(sorted(dict.fromkeys(ids))),
                        "situacao": classificar_alerta(f_depois, f_antes, d, fim_ultimo_ano, limiar)})
     return pd.concat([alertas.reset_index(drop=True), pd.DataFrame(linhas)], axis=1)
 
