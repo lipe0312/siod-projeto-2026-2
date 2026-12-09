@@ -143,15 +143,17 @@ def alertas_do_imovel(car: pd.DataFrame, car_geom, alertas: pd.DataFrame, prodes
     if saida.empty:
         return saida.assign(situacao_prodes=pd.Series(dtype="string"), anos_prodes=pd.Series(dtype="string"),
                             **{c: pd.Series(dtype="float") for c in FRACOES_PRODES},
-                            uuids_prodes_posterior=pd.Series(dtype="string"))
+                            uuids_prodes_posterior=pd.Series(dtype="string"),
+                            uuids_prodes_anterior=pd.Series(dtype="string"))
     if ultimo_ano is None:  # o PRODES não respondeu: não há como confirmar
         return saida.assign(situacao_prodes="PRODES indisponível", anos_prodes="",
-                            **{c: None for c in FRACOES_PRODES}, uuids_prodes_posterior="")
+                            **{c: None for c in FRACOES_PRODES}, uuids_prodes_posterior="",
+                            uuids_prodes_anterior="")
     confirmados = inpe_prodes.confirmar_alertas(saida[["data_imagem", "geometria_wkt"]], prodes,
                                                 ultimo_ano=ultimo_ano)
     saida["situacao_prodes"] = confirmados["situacao"].where(saida["classe"].isin(CLASSES_DENTRO), "não avaliado")
     # Frações e uuids ficam na saída para a evidência mostrar o que confirmou o alerta (vão para detalhes_json).
-    for coluna in ("anos_prodes", *FRACOES_PRODES, "uuids_prodes_posterior"):
+    for coluna in ("anos_prodes", *FRACOES_PRODES, "uuids_prodes_posterior", "uuids_prodes_anterior"):
         saida[coluna] = confirmados[coluna]
     return saida
 
@@ -817,8 +819,9 @@ def demonstracao(atualizar: bool = False, baixar_prodes: bool = True) -> Path:
     execucao = resultados.Execucao("demonstracao", comando="python -m pipeline.prediagnostico --demo")
     for cod, caso in config.CARS_DEMONSTRACAO.items():
         ficha = executar(cod, documento=DOCUMENTO_DEMONSTRACAO, atualizar=atualizar, baixar_prodes=baixar_prodes)
+        resultado_id = execucao.identificar(ficha)
         caminhos = escrever(ficha)
-        execucao.acrescentar(ficha, ficha_arquivo=caminhos["html"].name)
+        execucao.acrescentar(ficha, ficha_arquivo=caminhos["html"].name, resultado_id=resultado_id)
         fichas.append((ficha, caso, caminhos["html"].name))
     execucao.encerrar()
     indice = config.PREDIAGNOSTICO / "index.html"
@@ -866,11 +869,12 @@ def main(argv=None) -> int:
                      area_producao=area)
     if args.commodity:  # o plano de ação lê daqui (item do gado); sem CPF/CNPJ em claro no texto livre
         ficha["consulta"]["commodity"] = sem_documento({"commodity": args.commodity})["commodity"]
-    caminhos = escrever(ficha)
     from pipeline import resultados
 
     execucao = resultados.Execucao("avulsa", comando="python -m pipeline.prediagnostico")
-    execucao.acrescentar(ficha, ficha_arquivo=caminhos["html"].name)
+    resultado_id = execucao.identificar(ficha)
+    caminhos = escrever(ficha)
+    execucao.acrescentar(ficha, ficha_arquivo=caminhos["html"].name, resultado_id=resultado_id)
     execucao.encerrar()
     log.info("Resultado: %s. Ficha: %s", ficha["resultado"]["situacao"], caminhos["html"])
     if args.dossie_eudr:
