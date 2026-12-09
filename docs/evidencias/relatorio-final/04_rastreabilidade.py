@@ -121,8 +121,10 @@ def gerar() -> str:
     embargos = ev[ev["tabela"] == "ref.embargo_ibama"]
     if embargos.empty:
         out += ["## Embargo", "", "A última demonstração não tem evidência de embargo.", ""]
-    else:
-        e = embargos.iloc[0]
+    else:  # de preferência um embargo que sustenta pendência (não tangente), para a cadeia mostrar uma sinalização
+        sinaliza = embargos[(embargos["classe"] != "tangente")
+                            & embargos.apply(lambda e: criterio_de(e)["situacao"] == "pendência", axis=1)]
+        e = (sinaliza if not sinaliza.empty else embargos).iloc[0]
         out += cadeia("Embargo IBAMA", e, res.loc[e["resultado_id"]], criterio_de(e), execucao)
 
     alertas = ev[ev["tabela"] == "ref.alerta_deter"]
