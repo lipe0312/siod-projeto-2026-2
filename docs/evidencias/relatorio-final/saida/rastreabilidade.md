@@ -2,17 +2,28 @@
 
 Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do lago local; não editar à mão. Colunas de documento e geometria ficam de fora da saída.
 
-Última demonstração: execução `4f11f7b3-b730-466d-9d55-addb4100c47b` de 09/12/2026 01:04, código `4a5e3d7`, 17 imóvel(is), 62 evidência(s).
+Última demonstração: execução `c31a37f2-1c0f-4009-9ee2-2415737f45f3` de 09/12/2026 01:08, código `be6d178`, 17 imóvel(is), 62 evidência(s).
 
 ## Embargo IBAMA
 
 **1. Rótulo na ficha** (`MG-3148103-627F1606409049ABAB34A913E6F37010.html`, CAR `MG-3148103-627F1606409049ABAB34A913E6F37010`): Embargo IBAMA · ✕ pendência
 
+**0. Chaves que a ficha mostra** (seção Rastreabilidade)
+
+| campo | valor |
+|---|---|
+| `execucao_id na ficha` | — |
+| `resultado_id na ficha` | — |
+| `execucao_id no lago` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
+| `resultado_id no lago` | 2da19ef4-2e34-4f44-8ddd-17a59c20e92a |
+
+Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica sem conferência.
+
 **2. `diag.criterio`**
 
 | campo | valor |
 |---|---|
-| `resultado_id` | 23c9d064-8e9c-4453-8844-f1dff5f5215e |
+| `resultado_id` | 2da19ef4-2e34-4f44-8ddd-17a59c20e92a |
 | `chave` | embargo |
 | `criterio_ab_s` | 7 |
 | `situacao` | pendência |
@@ -24,7 +35,7 @@ Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do l
 
 | campo | valor |
 |---|---|
-| `evidencia_id` | 8fb83553-0cfa-4bc3-9c6e-a333871cb4bd |
+| `evidencia_id` | 3fc5e69a-3617-46f6-9132-1e1c4e2882b7 |
 | `chave_criterio` | embargo |
 | `tabela` | ref.embargo_ibama |
 | `registro_id` | 0VJPH08D--1833706 |
@@ -33,6 +44,7 @@ Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do l
 | `inter_ha` | 33.4355 |
 | `fracao_objeto` | 1.0000 |
 | `fracao_car` | — |
+| `largura_m` | 218.3849 |
 | `data_imagem` | — |
 
 `detalhes_json`:
@@ -74,6 +86,8 @@ Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do l
 | `data_desembargo` | — |
 | `carga_id` | ibama_embargos:20261103T210432 |
 
+O registro vigente é da mesma carga usada pela evidência.
+
 **5. Carga em `meta.carga`**
 
 | campo | valor |
@@ -91,25 +105,36 @@ Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do l
 
 | campo | valor |
 |---|---|
-| `execucao_id` | 4f11f7b3-b730-466d-9d55-addb4100c47b |
+| `execucao_id` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
 | `tipo` | demonstracao |
-| `iniciada_em` | 09/12/2026 01:04 |
+| `iniciada_em` | 09/12/2026 01:08 |
 | `comando` | python -m pipeline.prediagnostico --demo |
-| `versao_codigo` | 4a5e3d7 |
+| `versao_codigo` | be6d178 |
 
 ## Alerta DETER confirmado pelo PRODES
 
-**1. Rótulo na ficha** (`MS-5003207-620BD0D082F34232BBBFCF2F71811690.html`, CAR `MS-5003207-620BD0D082F34232BBBFCF2F71811690`): Desmatamento após 31/12/2020 (EUDR) · ✕ pendência
+**1. Rótulo na ficha** (`MG-3148103-6245AC9B371A4422B2FA8011CFCC5566.html`, CAR `MG-3148103-6245AC9B371A4422B2FA8011CFCC5566`): Desmatamento após 31/12/2020 (EUDR) · ✕ pendência
+
+**0. Chaves que a ficha mostra** (seção Rastreabilidade)
+
+| campo | valor |
+|---|---|
+| `execucao_id na ficha` | — |
+| `resultado_id na ficha` | — |
+| `execucao_id no lago` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
+| `resultado_id no lago` | 1ab63e2d-221c-4cb2-a352-5be766f66969 |
+
+Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica sem conferência.
 
 **2. `diag.criterio`**
 
 | campo | valor |
 |---|---|
-| `resultado_id` | 17939c57-54c4-4509-9b7f-3171cfb84732 |
+| `resultado_id` | 1ab63e2d-221c-4cb2-a352-5be766f66969 |
 | `chave` | desmatamento |
 | `criterio_ab_s` | — |
 | `situacao` | pendência |
-| `evidencia` | 12 alerta(s) DETER (360.1 ha no imóvel): 7 não confirmado, 4 confirmado, 1 aguardando consolidação; 4 polígono(s) PRODES após 2020 (341.1 ha no imóvel) |
+| `evidencia` | 3 alerta(s) DETER (56.6 ha no imóvel): 2 confirmado, 1 não confirmado; 8 polígono(s) PRODES após 2020 (64.7 ha no imóvel) |
 | `fonte` | INPE DETER e PRODES |
 | `aviso` | — |
 
@@ -117,67 +142,83 @@ Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do l
 
 | campo | valor |
 |---|---|
-| `evidencia_id` | 5f10ac33-68bc-4108-a5d8-e51625a6ce37 |
+| `evidencia_id` | 95f3ce03-4803-4de7-8b13-340bbf5122c4 |
 | `chave_criterio` | desmatamento |
 | `tabela` | ref.alerta_deter |
-| `registro_id` | pantanal:41818b34-18fa-44c1-82e7-9f08698bee58:fbca41f69025 |
+| `registro_id` | cerrado:2011289_hist:44c5d9587dc5 |
 | `carga_id` | inpe_deter:20261103T210437 |
 | `classe` | principal |
-| `inter_ha` | 88.2487 |
-| `fracao_objeto` | 0.9811 |
+| `inter_ha` | 8.4585 |
+| `fracao_objeto` | 1.0000 |
 | `fracao_car` | — |
-| `data_imagem` | 18/12/2023 |
+| `largura_m` | 128.7852 |
+| `data_imagem` | 04/08/2022 |
 
 `detalhes_json`:
 
 | campo | valor |
 |---|---|
-| `camada` | pantanal |
+| `camada` | cerrado |
 | `classe_deter` | DESMATAMENTO_CR |
-| `area_km2` | 0.8967 |
-| `satelite` |  |
+| `area_km2` | 0.0854 |
+| `satelite` | CBERS-4 |
 | `situacao_prodes` | confirmado |
-| `anos_prodes` | 2024 |
-| `fracao_prodes_posterior` | 0.9446 |
+| `anos_prodes` | 2023 |
+| `fracao_prodes_posterior` | 0.9154 |
 | `fracao_prodes_anterior` | 0.0000 |
-| `uuids_prodes_posterior` | 9ff95ceb-1e25-46c0-8840-3ab0c4691dc2 |
+| `uuids_prodes_posterior` | e714809b-4a32-43e0-b8ba-158c27645bf1 |
 | `geometria_base` | car |
 
-**4. Registro de origem em `ref.alerta_deter`** (id_alerta = `pantanal:41818b34-18fa-44c1-82e7-9f08698bee58:fbca41f69025`)
+**4. Registro de origem em `ref.alerta_deter`** (id_alerta = `cerrado:2011289_hist:44c5d9587dc5`)
 
 | campo | valor |
 |---|---|
-| `id_alerta` | pantanal:41818b34-18fa-44c1-82e7-9f08698bee58:fbca41f69025 |
-| `camada` | pantanal |
-| `gid` | 41818b34-18fa-44c1-82e7-9f08698bee58 |
+| `id_alerta` | cerrado:2011289_hist:44c5d9587dc5 |
+| `camada` | cerrado |
+| `gid` | 2011289_hist |
 | `classe` | DESMATAMENTO_CR |
-| `data_imagem` | 18/12/2023 |
-| `mes_publicacao` | — |
-| `uf` | MS |
-| `cod_municipio` | — |
-| `municipio` | — |
-| `area_km2` | 0.8967 |
-| `satelite` |  |
-| `sensor` |  |
+| `data_imagem` | 04/08/2022 |
+| `mes_publicacao` | 01/08/2022 |
+| `uf` | MG |
+| `cod_municipio` | 3148103 |
+| `municipio` | Patrocínio |
+| `area_km2` | 0.0854 |
+| `satelite` | CBERS-4 |
+| `sensor` | AWFI |
 | `carga_id` | inpe_deter:20261103T210437 |
 
-Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `9ff95ceb-1e25-46c0-8840-3ab0c4691dc2`):
+O registro vigente é da mesma carga usada pela evidência.
+
+Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `e714809b-4a32-43e0-b8ba-158c27645bf1`):
 
 | campo | valor |
 |---|---|
-| `uuid` | 9ff95ceb-1e25-46c0-8840-3ab0c4691dc2 |
-| `bioma` | pantanal |
-| `ano_prodes` | 2024 |
-| `data_imagem` | 27/08/2024 |
-| `uf` | MS |
-| `uf_fonte` | MS |
-| `data_publicacao` | — |
-| `classe` | d2024 |
-| `area_km2_fonte` | 1.7252 |
-| `area_km2` | 1.7227 |
-| `satelite` | Sentinel-2 |
-| `sensor` | MSI |
+| `uuid` | e714809b-4a32-43e0-b8ba-158c27645bf1 |
+| `bioma` | cerrado |
+| `ano_prodes` | 2023 |
+| `data_imagem` | 10/07/2023 |
+| `uf` | MG |
+| `uf_fonte` | MG |
+| `data_publicacao` | 16/10/2026 |
+| `classe` | d2023 |
+| `area_km2_fonte` | 0.3151 |
+| `area_km2` | 0.3147 |
+| `satelite` | Landsat8 |
+| `sensor` | OLI |
 | `carga_id` | inpe_prodes:20261103T210506 |
+
+Carga do incremento em `meta.carga`:
+
+| campo | valor |
+|---|---|
+| `carga_id` | inpe_prodes:20261103T210506 |
+| `fonte` | inpe_prodes |
+| `tipo_dado` | arquivo (shapefile por bioma), lote das 27 UFs com verificação mensal |
+| `iniciada_em` | 03/11/2026 21:05 |
+| `status` | ok |
+| `url` | — |
+| `sha256_entrada` | — |
+| `registros_produzidos` | 1494010 |
 
 **5. Carga em `meta.carga`**
 
@@ -196,8 +237,8 @@ Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `9ff
 
 | campo | valor |
 |---|---|
-| `execucao_id` | 4f11f7b3-b730-466d-9d55-addb4100c47b |
+| `execucao_id` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
 | `tipo` | demonstracao |
-| `iniciada_em` | 09/12/2026 01:04 |
+| `iniciada_em` | 09/12/2026 01:08 |
 | `comando` | python -m pipeline.prediagnostico --demo |
-| `versao_codigo` | 4a5e3d7 |
+| `versao_codigo` | be6d178 |

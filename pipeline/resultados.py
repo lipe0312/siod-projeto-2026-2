@@ -100,10 +100,18 @@ class Execucao:
         self.ano_mes = f"{self.inicio:%Y-%m}"
         self.resultados, self.criterios, self.evidencias = [], [], []
 
-    def acrescentar(self, ficha: dict, imovel_id: str | None = None, prioridade: int | None = None,
-                    ficha_arquivo: str | None = None) -> str:
-        """Guarda a ficha (com as evidências ainda em DataFrame, antes de para_json). Devolve o resultado_id."""
+    def identificar(self, ficha: dict) -> str:
+        """Põe em ficha["consulta"] o execucao_id e um resultado_id novo, antes de a ficha ser gravada, para a ficha
+        mostrar as chaves com que vai para diag.resultado_imovel. Devolve o resultado_id (passe-o a acrescentar)."""
         resultado_id = str(uuid.uuid4())
+        ficha.setdefault("consulta", {}).update(execucao_id=self.id, resultado_id=resultado_id)
+        return resultado_id
+
+    def acrescentar(self, ficha: dict, imovel_id: str | None = None, prioridade: int | None = None,
+                    ficha_arquivo: str | None = None, resultado_id: str | None = None) -> str:
+        """Guarda a ficha (com as evidências ainda em DataFrame, antes de para_json). Devolve o resultado_id.
+        `resultado_id`: o de identificar (o que a ficha mostra); sem ele, um novo."""
+        resultado_id = resultado_id or str(uuid.uuid4())
         im, res = ficha.get("imovel") or {}, ficha["resultado"]
         contagem = res.get("contagem", {})
         base = {"resultado_id": resultado_id, "organizacao_id": self.organizacao_id, "ano_mes": self.ano_mes}

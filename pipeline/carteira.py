@@ -198,9 +198,11 @@ def processar(df: pd.DataFrame, pasta: Path, baixar_prodes: bool = True, consult
             continue
         if base.get("commodity"):  # o plano de ação da ficha lê daqui (item do gado); base já passou por sem_documento
             ficha["consulta"]["commodity"] = base["commodity"]
+        resultado_id = execucao.identificar(ficha) if execucao else None
         caminhos = prediagnostico.escrever(ficha, pasta / "fichas")
-        resultado_id = execucao.acrescentar(ficha, imovel_id=(ids or {}).get(i, {}).get("imovel_id"),
-                                            ficha_arquivo=f"fichas/{caminhos['html'].name}") if execucao else None
+        if execucao:
+            execucao.acrescentar(ficha, imovel_id=(ids or {}).get(i, {}).get("imovel_id"),
+                                 ficha_arquivo=f"fichas/{caminhos['html'].name}", resultado_id=resultado_id)
         if area:
             base["aviso_area_producao"] = (ficha.get("area_producao") or {}).get("aviso")
         if dossie_eudr:

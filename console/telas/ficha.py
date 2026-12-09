@@ -614,6 +614,8 @@ def _rastreabilidade(ficha: dict, nome: str) -> str:
                   if prodes.get("ultimo_ano_do_imovel") else "sem registro do PRODES nesta ficha")
     execucao = (f'<span class="mono">{_t(c["execucao_id"])}</span>' if c.get("execucao_id") else
                 "consulta registrada no lago como execução avulsa; o número dela não vem na ficha")
+    resultado = (f'<span class="mono">{_t(c["resultado_id"])}</span>' if c.get("resultado_id") else
+                 "o número do resultado não vem nesta ficha (gerada antes de a ficha guardar a chave)")
     tem_sicar = any(str(p.get("fonte", "")).startswith("SICAR") for p in procedencia)
     abs_ok = not any(str(x.get("chave", "")).startswith("ab_s") and x.get("situacao") == "não verificado"
                      for x in ficha["criterios"])
@@ -629,6 +631,7 @@ def _rastreabilidade(ficha: dict, nome: str) -> str:
   <ol class="auditoria" aria-label="Etapas do pré-diagnóstico">{trilho}</ol>
   <dl class="rast-d">
     <div><dt>Execução</dt><dd>{execucao}</dd></div>
+    <div><dt>Resultado</dt><dd>{resultado} <span class="mu">(diag.resultado_imovel)</span></dd></div>
     <div><dt>Gerado em</dt><dd>{_t(_datas_br(c.get("gerado_em")) or "—")} (horário de Brasília)</dd></div>
     <div><dt>Documento do proprietário</dt><dd>{"informado e pseudonimizado na consulta; nunca gravado" if c.get("documento_informado") else "não informado"}</dd></div>
     <div><dt>PRODES</dt><dd>{prodes_txt}</dd></div>
