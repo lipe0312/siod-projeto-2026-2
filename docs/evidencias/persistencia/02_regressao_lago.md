@@ -1,6 +1,6 @@
 # Regressão do lago: demonstração dos 17 imóveis
 
-Execução `8e60f192-69da-4dd8-8b58-c07ce3416e09` de 2026-11-05 12:08:38.437547: **17 de 17 imóveis iguais** às fichas da Atividade 04, critério a critério.
+Execução `4f11f7b3-b730-466d-9d55-addb4100c47b` de 2026-12-09 01:04:47.731201: **17 de 17 imóveis iguais** às fichas da Atividade 04, critério a critério.
 
 | Imóvel | Resultado antes | Resultado depois | Critérios diferentes |
 |---|---|---|---|

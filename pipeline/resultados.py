@@ -7,7 +7,9 @@ mudanças entre as duas últimas execuções de cada imóvel (ADR 0017).
     resultados.mudancas(organizacao_id)      # o que mudou desde a execução anterior
 
 A evidência guarda a tabela e o registro de ref que a sustentam, a carga de origem quando o registro a traz, as
-medidas da interseção e a geometria da interseção com o imóvel (o mapa da ficha sem depender das camadas pesadas).
+medidas da interseção e a geometria da interseção com o polígono usado no critério (o mapa da ficha sem depender das
+camadas pesadas): o imóvel, a área de produção ou o resto do imóvel (ADR 0018), registrado em
+detalhes_json["geometria_base"].
 """
 
 import json
@@ -36,6 +38,9 @@ EVIDENCIAS = {
     "quilombola": ("quilombola", "ref.territorio_quilombola", "codigo"),
     "unidade_conservacao": ("unidade_conservacao", "ref.unidade_conservacao", "cd_cnuc"),
 }
+# Evidências cruzadas com a área de produção (quando a ficha a traz) e com o resto do imóvel; as demais, com o CAR.
+BASE_AREA_PRODUCAO = ("alertas", "prodes")
+BASE_RESTO = ("alertas_resto", "prodes_resto")
 CONTAGEM = {"pendência": "n_pendencias", "indício": "n_indicios", "inconclusivo": "n_inconclusivos",
             "não verificado": "n_nao_verificados", "sem ocorrência": "n_sem_ocorrencia"}
 MEDIDAS = ("classe", "inter_ha", "fracao_objeto", "fracao_car", "largura_m")
@@ -56,11 +61,30 @@ def _numero(valor):
     return None if valor is None or pd.isna(valor) else float(valor)
 
 
-def _intersecao(wkt, car_geom) -> str | None:
-    if car_geom is None or not isinstance(wkt, str):
+def _intersecao(wkt, base_geom) -> str | None:
+    if base_geom is None or not isinstance(wkt, str):
         return None
-    inter = shapely.intersection(vetor.tornar_valida(shapely.from_wkt(wkt)), car_geom)
+    inter = shapely.intersection(vetor.tornar_valida(shapely.from_wkt(wkt)), base_geom)
     return None if inter.is_empty else shapely.to_wkt(inter, rounding_precision=7)
+
+
+def _bases(ficha: dict) -> dict:
+    """Geometria usada no critério por nome de evidência: {"car"|"area_producao"|"resto": geometria ou None}."""
+    car_geom = vetor.tornar_valida(shapely.from_wkt(ficha["geometria_car"])) if ficha.get("geometria_car") else None
+    bases = {"car": car_geom}
+    if ficha.get("geometria_area_producao"):
+        area = vetor.tornar_valida(shapely.from_wkt(ficha["geometria_area_producao"]))
+        bases["area_producao"] = area
+        bases["resto"] = None if car_geom is None else vetor.tornar_valida(shapely.difference(car_geom, area))
+    return bases
+
+
+def _base_da_evidencia(nome: str, bases: dict) -> str:
+    if "area_producao" in bases and nome in BASE_AREA_PRODUCAO:
+        return "area_producao"
+    if "resto" in bases and nome in BASE_RESTO:
+        return "resto"
+    return "car"
 
 
 class Execucao:
@@ -93,24 +117,24 @@ class Execucao:
             self.criterios.append({**base, **{k: c.get(k) for k in ("chave", "criterio", "criterio_ab_s",
                                                                       "situacao", "evidencia", "encaminhamento",
                                                                       "fonte", "aviso")}})
-        car_geom = None
-        if ficha.get("geometria_car"):
-            car_geom = vetor.tornar_valida(shapely.from_wkt(ficha["geometria_car"]))
+        bases = _bases(ficha)
         for nome, achados in (ficha.get("evidencias") or {}).items():
             if nome not in EVIDENCIAS or not isinstance(achados, pd.DataFrame) or achados.empty:
                 continue
             chave_criterio, tabela, ident = EVIDENCIAS[nome]
+            geometria_base = _base_da_evidencia(nome, bases)
             for _, linha in achados.iterrows():
                 outros = linha.drop(labels=[ident, "geometria_wkt", "carga_id", *MEDIDAS, "data_imagem"],
                                     errors="ignore")
-                detalhes = json.loads(outros.to_json(date_format="iso", force_ascii=False))
+                detalhes = {**json.loads(outros.to_json(date_format="iso", force_ascii=False)),
+                            "geometria_base": geometria_base}
                 self.evidencias.append({
                     **base, "evidencia_id": str(uuid.uuid4()), "chave_criterio": chave_criterio, "tabela": tabela,
                     "registro_id": str(linha.get(ident)), "carga_id": linha.get("carga_id"),
                     "classe": linha.get("classe"), **{m: _numero(linha.get(m)) for m in MEDIDAS if m != "classe"},
                     "data_imagem": linha.get("data_imagem"),
-                    "detalhes_json": json.dumps(detalhes, ensure_ascii=False) if detalhes else None,
-                    "geometria_wkt": _intersecao(linha.get("geometria_wkt"), car_geom)})
+                    "detalhes_json": json.dumps(detalhes, ensure_ascii=False),
+                    "geometria_wkt": _intersecao(linha.get("geometria_wkt"), bases.get(geometria_base))})
         return resultado_id
 
     def encerrar(self) -> dict:

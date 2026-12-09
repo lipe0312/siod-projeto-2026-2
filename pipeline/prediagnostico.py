@@ -127,6 +127,9 @@ def embargos_do_imovel(car: pd.DataFrame, car_geom, embargos: pd.DataFrame, docu
     return tudo.reset_index()
 
 
+FRACOES_PRODES = ("fracao_prodes_posterior", "fracao_prodes_anterior")
+
+
 def alertas_do_imovel(car: pd.DataFrame, car_geom, alertas: pd.DataFrame, prodes: pd.DataFrame,
                       ultimo_ano: int) -> pd.DataFrame:
     """Alertas DETER que tocam o CAR, com a situação diante do PRODES (só os principais e parciais são avaliados)."""
@@ -138,13 +141,18 @@ def alertas_do_imovel(car: pd.DataFrame, car_geom, alertas: pd.DataFrame, prodes
                                          "geometria_wkt", "carga_id"]].rename(columns={"classe": "classe_deter"}).join(pares)
     saida = saida.reset_index(drop=True)
     if saida.empty:
-        return saida.assign(situacao_prodes=pd.Series(dtype="string"), anos_prodes=pd.Series(dtype="string"))
+        return saida.assign(situacao_prodes=pd.Series(dtype="string"), anos_prodes=pd.Series(dtype="string"),
+                            **{c: pd.Series(dtype="float") for c in FRACOES_PRODES},
+                            uuids_prodes_posterior=pd.Series(dtype="string"))
     if ultimo_ano is None:  # o PRODES não respondeu: não há como confirmar
-        return saida.assign(situacao_prodes="PRODES indisponível", anos_prodes="")
+        return saida.assign(situacao_prodes="PRODES indisponível", anos_prodes="",
+                            **{c: None for c in FRACOES_PRODES}, uuids_prodes_posterior="")
     confirmados = inpe_prodes.confirmar_alertas(saida[["data_imagem", "geometria_wkt"]], prodes,
                                                 ultimo_ano=ultimo_ano)
     saida["situacao_prodes"] = confirmados["situacao"].where(saida["classe"].isin(CLASSES_DENTRO), "não avaliado")
-    saida["anos_prodes"] = confirmados["anos_prodes"]
+    # Frações e uuids ficam na saída para a evidência mostrar o que confirmou o alerta (vão para detalhes_json).
+    for coluna in ("anos_prodes", *FRACOES_PRODES, "uuids_prodes_posterior"):
+        saida[coluna] = confirmados[coluna]
     return saida
 
 
