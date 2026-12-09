@@ -154,3 +154,11 @@ def test_ficha_sem_contagem_ou_data_invalida_degrada_sem_500_e_sem_verde():
     assert t[t.index("CVC-05"):].split("</tr>")[0].count("verificação não informada") == 1
     assert "ficha não gravada" in t[t.index("CVC-99"):].split("</tr>")[0]
     assert tela._idade("2026-13-45", date(2026, 11, 23)) == ""
+
+
+def test_cartao_sem_pendencia_traz_ressalva_visivel():
+    """Issue #57: o cartão "Sem pendência" diz "nas fontes verificadas" no texto (não só em title); os outros não."""
+    html = tela._resumo([_linha(situacao="sem pendência nas fontes verificadas", faltam="")])
+    cartoes = re.findall(r'<button class="cont.*?</button>', html, flags=re.DOTALL)
+    assert len(cartoes) == 4
+    assert [("nas fontes verificadas" in c) for c in cartoes] == [False, False, False, True]

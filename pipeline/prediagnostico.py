@@ -44,11 +44,11 @@ STATUS_CAR = {"AT": "Ativo", "PE": "Pendente", "SU": "Suspenso", "CA": "Cancelad
 CLASSES_DENTRO = ("principal", "parcial")
 
 ENCAMINHAMENTO = {
-    "car_irregular": "Regularizar o CAR no órgão ambiental estadual. O crédito rural é vedado com CAR cancelado ou "
-                     "suspenso (MCR, Seção 2-9).",
+    "car_irregular": "Regularizar o CAR no órgão ambiental estadual. Se confirmado na fonte oficial, CAR cancelado ou "
+                     "suspenso pode impedir o crédito rural (MCR, Seção 2-9).",
     "car_pendente": "Acessar a central do proprietário no SICAR e responder às notificações pendentes.",
-    "embargo": "Consultar o termo de embargo no IBAMA (número e série do TAD) e o processo. O crédito rural é vedado "
-               "com embargo ativo (MCR, Seção 2-9); o desembargo depende da regularização da área.",
+    "embargo": "Consultar o termo de embargo no IBAMA (número e série do TAD) e o processo. Se confirmado na fonte oficial, embargo ativo "
+               "pode impedir o crédito rural (MCR, Seção 2-9); o desembargo depende da regularização da área.",
     "desmatamento": "Verificar se a supressão teve autorização (ASV). Mesmo autorizada, área desmatada após "
                     "31/12/2020 indica possível desacordo com a EUDR para a produção que sai dela.",
     "desmatamento_indicio": "Conferir em imagem de satélite e com o produtor; o alerta ainda não foi confirmado pelo "
@@ -56,7 +56,7 @@ ENCAMINHAMENTO = {
     "desmatamento_resto": "Fora da área declarada: conferir se a supressão teve autorização (ASV), porque desmatamento "
                           "ilegal no imóvel também afeta a legalidade da produção (EUDR, art. 2(40)), e se a mesma "
                           "commodity é produzida ali (risco de mistura, art. 10(2)(j)).",
-    "lista_suja": "O crédito rural é vedado enquanto o empregador constar no Cadastro (MCR, Seção 2-9). Conferir a "
+    "lista_suja": "Se confirmado no MTE, constar no Cadastro pode impedir o crédito rural enquanto durar (MCR, Seção 2-9). Conferir a "
                   "situação no MTE.",
     "nao_verificado": "Conferir no relatório do AgroBrasil+Sustentável do produtor.",
     "terra_indigena": "Sobreposição com terra indígena pode impedir a qualificação no AgroBrasil+Sustentável. Conferir o "
