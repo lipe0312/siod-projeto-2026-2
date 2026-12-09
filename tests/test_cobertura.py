@@ -75,3 +75,44 @@ def test_script_gera_md_e_tex(tmp_path):
     md, tex = (tmp_path / "matriz_cobertura.md").read_text(), (tmp_path / "matriz_cobertura.tex").read_text()
     assert md.count("\n| ") >= 10
     assert r"\toprule" in tex and r"\bottomrule" in tex and "tabularx" in tex
+
+
+def _cond(n):
+    return next(c for c in cobertura.MATRIZ if c.n == n).condicao
+
+
+def test_lista_suja_sem_documento_nao_verificado():
+    assert "não informado: não verificado" in _cond(4)
+
+
+def test_ti_em_estudo_e_indicio():
+    assert 'fase "Em Estudo": indício' in _cond(5)
+
+
+def test_quilombola_usa_constante_de_config():
+    for situacao in config.QUILOMBOLAS_INDICIO:
+        assert situacao.lower() in _cond(6)
+
+
+def test_embargo_desembargado_historico_e_geometria_separada():
+    c = next(c for c in cobertura.MATRIZ if c.n == 7)
+    assert "desembargado: só histórico" in c.condicao
+    assert "cruzamento espacial" in c.geometria and "pareamento cadastral" in c.geometria and "HMAC" in c.geometria
+
+
+def test_uc_gera_das_constantes():
+    texto = _cond(9)
+    for cat in config.UC_CATEGORIAS_INDICIO:
+        assert cat in texto
+    assert config.UC_POLIGONO_ESQUEMATICO.lower() in texto
+    assert "só com ponto" in texto and "Reserva de Fauna" in texto and "proteção integral" in texto
+
+
+def test_desmatamento_ordem_da_regra_e_prodes():
+    texto = " ".join(c.condicao for c in cobertura.MATRIZ if c.n is None)
+    ordem = [texto.index(x) for x in ("1) PRODES posterior", "2) senão, PRODES anterior", "3) senão, alerta após 31/07",
+                                       "4) senão: não confirmado")]
+    assert ordem == sorted(ordem)
+    ano = int(config.DATA_CORTE_EUDR[:4])
+    assert f"PRODES ≥ {ano + 2}" in texto and f"indício: PRODES {ano + 1}" in texto
+    assert "alerta inteiro" in texto

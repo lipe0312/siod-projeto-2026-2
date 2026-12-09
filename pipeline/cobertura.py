@@ -22,6 +22,25 @@ def _fracoes() -> str:
             f"< {_pct(cruzamento.LIMIAR_TANGENTE)} e largura < {cruzamento.LIMIAR_LARGURA_M} m")
 
 
+def _lista(itens) -> str:
+    """"a, b e c" a partir de uma tupla de config (nomes em minúsculas, exceto siglas e nomes próprios)."""
+    itens = [str(i) for i in itens]
+    return ", ".join(itens[:-1]) + " e " + itens[-1] if len(itens) > 1 else itens[0]
+
+
+def _quilombola_indicio() -> str:
+    return _lista(i.lower() for i in config.QUILOMBOLAS_INDICIO)
+
+
+def _uc_indicio() -> str:
+    return _lista(config.UC_CATEGORIAS_INDICIO)
+
+
+def _prodes_certo() -> int:
+    """Primeiro ano PRODES tratado como pendência: o PRODES do ano da data de corte começa antes dela (indício)."""
+    return int(config.DATA_CORTE_EUDR[:4]) + 2
+
+
 @dataclass(frozen=True)
 class Criterio:
     n: int | None            # número no AB+S; None para o critério extra (EUDR)
@@ -63,29 +82,38 @@ MATRIZ: tuple[Criterio, ...] = (
              f"Status CA/SU: pendência; PE/notifica: indício; {_fracoes()}. Vínculo CAR-SNCR não verificado",
              SOB_DEMANDA),
     Criterio(4, _nome(4), _situacao(4), "MTE (Lista Suja)", "PDF oficial do MTE", "data \"Cadastro atualizado em\" do PDF",
-             "nenhuma (só documento, por HMAC)", "Documento pseudonimizado consta na lista: pendência", "mte_lista_suja"),
+             "nenhuma (só documento, por HMAC)", "Documento pseudonimizado consta na lista: pendência; documento não informado: não verificado (inconclusivo)",
+             "mte_lista_suja"),
     Criterio(5, _nome(5), _situacao(5), "FUNAI", f"WFS {config.CAMADA_FUNAI_TIS}", "data da carga no lago (meta.carga)",
-             "polígonos das terras indígenas", "Sobreposição com o CAR: pendência (fração do CAR; ADR 0014)",
+             "polígonos das terras indígenas", "Sobreposição com o CAR: pendência (fração do CAR; ADR 0014); fase \"Em Estudo\": indício",
              "funai_terras_indigenas"),
     Criterio(6, _nome(6), _situacao(6), "INCRA (via CMR/FUNAI) e IBGE 2022",
              f"WFS {config.CAMADA_INCRA_QUILOMBOLAS}; IBGE Censo {config.QUILOMBOLAS_DATA_REFERENCIA[:4]}",
              f"carga no lago; IBGE em {config.QUILOMBOLAS_DATA_REFERENCIA}", "polígonos de territórios quilombolas",
-             "Sobreposição com o CAR: pendência; em estudo, título anulado ou fase em branco: indício (ADR 0016)",
+             "Sobreposição com o CAR: pendência; situação " + _quilombola_indicio() + ": indício (ADR 0016)",
              "incra_quilombolas"),
     Criterio(7, _nome(7), _situacao(7), "IBAMA", "termo de embargo (Portal de Dados Abertos)",
-             "data da carga no lago (meta.carga)", "polígono, coordenada ou documento do embargo",
-             f"Embargo por documento ou sobreposição: pendência; {_fracoes()}", "ibama_embargos"),
+             "data da carga no lago (meta.carga)", "cruzamento espacial: perímetro do CAR × polígono ou coordenada do embargo; pareamento cadastral: documento "
+             "(HMAC), sem geometria",
+             f"Embargo ativo por documento ou sobreposição: pendência; embargo desembargado: só histórico, não conta; "
+             f"{_fracoes()}", "ibama_embargos"),
     Criterio(8, _nome(8), _situacao(8), "CAR e SIGEF-GEO", NA, NA, NA,
              _motivo(8)),
     Criterio(9, _nome(9), _situacao(9), "MMA (CNUC)", f"CKAN {config.CNUC_CONJUNTO} (dados.mma.gov.br)",
              "recurso do CKAN e data da carga no lago", "polígonos das UCs (ponto onde esquemático)",
-             "Proteção integral: pendência; " + "APA, ARIE e RPPN (uso sustentável) e ponto: indício",
+             "Pendência: proteção integral e as demais de uso sustentável (Floresta, RESEX, RDS, Reserva de Fauna); indício: "
+             + _uc_indicio() + ", UC só com ponto e polígono \"" + config.UC_POLIGONO_ESQUEMATICO.lower() + "\"",
              "mma_unidades_conservacao"),
     Criterio(None, "Desmatamento após o corte (EUDR)", VERIFICADO, "INPE (DETER e PRODES)",
              f"WFS/arquivo TerraBrasilis ({config.URL_TERRABRASILIS})", "data da carga no lago; ano do PRODES",
              "polígonos de alerta DETER e incrementos PRODES",
-             f"Alerta após {config.DATA_CORTE_EUDR[8:]}/{config.DATA_CORTE_EUDR[5:7]}/{config.DATA_CORTE_EUDR[:4]}; "
-             f"PRODES confirma se cobertura ≥ {config.PRODES_LIMIAR_CONFIRMACAO:.0%}",
+             f"Alerta após {config.DATA_CORTE_EUDR[8:]}/{config.DATA_CORTE_EUDR[5:7]}/{config.DATA_CORTE_EUDR[:4]}. "
+             f"Ordem para cada alerta DETER (cobertura sobre o alerta inteiro, limiar {config.PRODES_LIMIAR_CONFIRMACAO:.0%}): "
+             f"1) PRODES posterior ≥ limiar: confirmado; 2) senão, PRODES anterior ≥ limiar: já suprimido antes; "
+             f"3) senão, alerta após 31/07 do último ano publicado: aguardando consolidação; 4) senão: não confirmado. "
+             f"Pendência: alerta confirmado ou PRODES ≥ {_prodes_certo()}; indício: PRODES {_prodes_certo() - 1} ou "
+             f"alerta dentro do imóvel em qualquer outra situação (já suprimido, aguardando, não confirmado); "
+             f"no resto do imóvel fora da área de produção, todo achado é indício",
              (("DETER", "inpe_deter"), ("PRODES", "inpe_prodes"))),
 )
 
