@@ -97,7 +97,7 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
     enc = criterio["encaminhamento"]
     est = orgao_estadual(uf)
     if tipo == "car_irregular":
-        return dict(por_que=f"CAR cancelado ou suspenso: o crédito rural é vedado ({NORMA_MCR}); o CAR com situação "
+        return dict(por_que=f"CAR cancelado ou suspenso: se confirmado na fonte oficial, pode impedir o crédito rural ({NORMA_MCR}); o CAR com situação "
                             "cancelada ou suspensa também pesa na legalidade da produção "
                             f"({_legalidade('a) e (b', 'uso da terra e proteção ambiental')}).",
                     bloqueia={"credito": SIM, "eudr": TALVEZ}, **est, prazo_ou_condicao=None,
@@ -108,14 +108,14 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                             _passo("órgão", "Analisar a retificação e reativar o CAR.", est["orgao"], est["link"])])
     if tipo == "car_pendente":
         return dict(por_que="CAR com pendência ou notificação no SICAR: responder às notificações no prazo indicado "
-                            f"pelo órgão. O crédito rural é vedado com CAR cancelado ou suspenso ({NORMA_MCR}).",
+                            f"pelo órgão. Se o CAR constar cancelado ou suspenso na fonte oficial, pode impedir o crédito rural ({NORMA_MCR}).",
                     bloqueia={"credito": TALVEZ, "eudr": TALVEZ}, **est, prazo_ou_condicao=None,
                     passos=[_passo("produtor", enc, "SICAR", SICAR),
                             _passo("técnico", "Conferir com o produtor o teor de cada notificação e os documentos "
                                               "que faltam."),
                             _passo("órgão", "Analisar a resposta às notificações.", est["orgao"], est["link"])])
     if tipo == "embargo":
-        return dict(por_que=f"Embargo ativo do IBAMA dentro do imóvel: o crédito rural é vedado ({NORMA_MCR}); a "
+        return dict(por_que=f"Embargo ativo do IBAMA dentro do imóvel: se confirmado na fonte oficial, pode impedir o crédito rural ({NORMA_MCR}); a "
                             "produção de área embargada indica possível desacordo com a legislação ambiental "
                             f"({_legalidade('b', 'proteção ambiental')}).",
                     bloqueia={"credito": SIM, "eudr": SIM}, orgao="IBAMA", link=IBAMA,
@@ -155,8 +155,8 @@ def _cartao(tipo: str, criterio: dict, uf: str | None) -> dict:
                             _passo("produtor", "Apresentar a autorização de supressão (ASV) e dizer o que é produzido "
                                                "na área desmatada.", est["orgao"], est["link"])])
     if tipo == "lista_suja":
-        return dict(por_que=f"Empregador no Cadastro de Empregadores (trabalho análogo ao de escravo): o crédito rural "
-                            f"é vedado enquanto constar ({NORMA_MCR}); a legislação trabalhista e de direitos humanos "
+        return dict(por_que=f"Empregador no Cadastro de Empregadores (trabalho análogo ao de escravo): se confirmado no MTE, "
+                            f"pode impedir o crédito rural enquanto constar ({NORMA_MCR}); a legislação trabalhista e de direitos humanos "
                             f"entra na legalidade da EUDR ({_legalidade('e) e (f', 'direitos trabalhistas e direitos humanos')}).",
                     bloqueia={"credito": SIM, "eudr": TALVEZ}, orgao="MTE", link=MTE,
                     prazo_ou_condicao="Vale enquanto o nome constar no Cadastro.",

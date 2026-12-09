@@ -10,6 +10,7 @@
 .cont .ico{grid-area:i;color:var(--i);width:22px;height:22px}
 .cont-n{grid-area:n;font:700 34px/1 var(--slab)}
 .cont-r{grid-area:r;font-weight:700;color:var(--t)}
+.cont-nota{display:block;font-weight:400;font-size:14px;color:var(--mu);overflow-wrap:anywhere}
 .cont .mu{grid-area:a;font-size:14px}
 .cont:hover{background:var(--sf)}
 .cont[aria-pressed=true]{background:var(--s);border-color:var(--i)}

@@ -238,10 +238,11 @@ def _resumo(linhas: list[dict]) -> str:
         icone, classe = grupo, "st-nao" if grupo == "sem" else f"st-{grupo}"  # sem pendência nunca verde
         if grupo == "sem" and any(r["faltam"] or r["faltam"] is None for r in membros):
             icone, classe = "nao", "st-nao"  # nunca verde com critério sem verificação
+        nota = '<small class="cont-nota">nas fontes verificadas</small>' if grupo == "sem" else ""
         botoes.append(
             f'<button class="cont {classe}" type="button" data-filtro-grupo="{grupo}" aria-pressed="false">'
             f'{_ico(icone)}<span class="cont-n" data-contar="{len(membros)}">{len(membros)}</span>'
-            f'<span class="cont-r">{escape(rotulo)}</span><span class="mu">{_num(area) + " ha" if area else "área não informada"}</span></button>')
+            f'<span class="cont-r">{escape(rotulo)}{nota}</span><span class="mu">{_num(area) + " ha" if area else "área não informada"}</span></button>')
     return f'<div class="resumo" role="group" aria-label="Filtrar por situação">{"".join(botoes)}</div>'
 
 
