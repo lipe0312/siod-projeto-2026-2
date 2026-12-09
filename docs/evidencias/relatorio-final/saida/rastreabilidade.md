@@ -2,32 +2,32 @@
 
 Gerado por `docs/evidencias/relatorio-final/04_rastreabilidade.py` a partir do lago local; não editar à mão. Colunas de documento e geometria ficam de fora da saída.
 
-Última demonstração: execução `c31a37f2-1c0f-4009-9ee2-2415737f45f3` de 09/12/2026 01:08, código `be6d178`, 17 imóvel(is), 62 evidência(s).
+Última demonstração: execução `a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4` de 09/12/2026 10:58, código `35c3dd3`, 17 imóvel(is), 62 evidência(s).
 
 ## Embargo IBAMA
 
-**1. Rótulo na ficha** (`MG-3148103-627F1606409049ABAB34A913E6F37010.html`, CAR `MG-3148103-627F1606409049ABAB34A913E6F37010`): Embargo IBAMA · ✕ pendência
+**1. Rótulo na ficha** (`MG-3148103-A63D0A01090844CF89342D2544C5847F.html`, CAR `MG-3148103-A63D0A01090844CF89342D2544C5847F`): Embargo IBAMA · ✕ pendência
 
 **0. Chaves que a ficha mostra** (seção Rastreabilidade)
 
 | campo | valor |
 |---|---|
-| `execucao_id na ficha` | — |
-| `resultado_id na ficha` | — |
-| `execucao_id no lago` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
-| `resultado_id no lago` | 2da19ef4-2e34-4f44-8ddd-17a59c20e92a |
+| `execucao_id na ficha` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
+| `resultado_id na ficha` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
+| `execucao_id no lago` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
+| `resultado_id no lago` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
 
-Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica sem conferência.
+As chaves da ficha são as mesmas de `diag.resultado_imovel`.
 
 **2. `diag.criterio`**
 
 | campo | valor |
 |---|---|
-| `resultado_id` | 2da19ef4-2e34-4f44-8ddd-17a59c20e92a |
+| `resultado_id` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
 | `chave` | embargo |
 | `criterio_ab_s` | 7 |
 | `situacao` | pendência |
-| `evidencia` | 1 embargo(s): TAD 0VJPH08D (polígono) |
+| `evidencia` | 2 embargo(s): TAD 2X4MM2H9 (polígono), TAD GIPXHOIX (polígono) |
 | `fonte` | IBAMA |
 | `aviso` | — |
 
@@ -35,27 +35,27 @@ Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica
 
 | campo | valor |
 |---|---|
-| `evidencia_id` | 3fc5e69a-3617-46f6-9132-1e1c4e2882b7 |
+| `evidencia_id` | 86082964-df0d-42eb-9edd-f0c5a678a6e8 |
 | `chave_criterio` | embargo |
 | `tabela` | ref.embargo_ibama |
-| `registro_id` | 0VJPH08D--1833706 |
+| `registro_id` | 2X4MM2H9--1834744 |
 | `carga_id` | ibama_embargos:20261103T210432 |
-| `classe` | principal |
-| `inter_ha` | 33.4355 |
-| `fracao_objeto` | 1.0000 |
+| `classe` | parcial |
+| `inter_ha` | 8.1689 |
+| `fracao_objeto` | 0.1853 |
 | `fracao_car` | — |
-| `largura_m` | 218.3849 |
+| `largura_m` | 70.7732 |
 | `data_imagem` | — |
 
 `detalhes_json`:
 
 | campo | valor |
 |---|---|
-| `num_tad` | 0VJPH08D |
+| `num_tad` | 2X4MM2H9 |
 | `ser_tad` | — |
-| `data_embargo` | 2023-10-25T15:44:00.000 |
-| `area_ha` | 33.3322 |
-| `descricao_infracao` | Ficam embargadas quaisquer atividades na área de 33.3 hectares objeto do auto de infração supracitado, descrita em mapa no respectivo processo administrativo, até decisão ulterior,  condicionada à apresentação de documentação que comprove a regularização da atividade.'' |
+| `data_embargo` | 2023-11-23T10:14:50.000 |
+| `area_ha` | 43.9412 |
+| `descricao_infracao` | Ficam embargadas quaisquer atividades na área de 43,94 hectares objeto do auto de infração supracitado, descrita em mapa no respectivo processo administrativo, até decisão ulterior, condicionada à apresentação de documentação que comprove a regularização da atividade. |
 | `municipio` | Patrocínio |
 | `uf` | MG |
 | `situacao` | ativo |
@@ -63,25 +63,25 @@ Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica
 | `como` | polígono |
 | `geometria_base` | car |
 
-**4. Registro de origem em `ref.embargo_ibama`** (id_embargo = `0VJPH08D--1833706`)
+**4. Registro de origem em `ref.embargo_ibama`** (id_embargo = `2X4MM2H9--1834744`)
 
 | campo | valor |
 |---|---|
-| `id_embargo` | 0VJPH08D--1833706 |
-| `num_tad` | 0VJPH08D |
+| `id_embargo` | 2X4MM2H9--1834744 |
+| `num_tad` | 2X4MM2H9 |
 | `ser_tad` | — |
-| `seq_tad` | 1833706 |
-| `data_embargo` | 25/10/2023 15:44 |
-| `data_ultima_alteracao` | 20/01/2025 14:24 |
+| `seq_tad` | 1834744 |
+| `data_embargo` | 23/11/2023 10:14 |
+| `data_ultima_alteracao` | 17/01/2024 16:00 |
 | `pos_corte_eudr` | True |
 | `cod_municipio` | 3148103 |
 | `municipio` | Patrocínio |
 | `uf` | MG |
-| `latitude` | -18.7733 |
-| `longitude` | -46.8922 |
-| `area_ha` | 33.3322 |
+| `latitude` | -18.7819 |
+| `longitude` | -46.8865 |
+| `area_ha` | 43.9412 |
 | `biomas` | — |
-| `descricao_infracao` | Ficam embargadas quaisquer atividades na área de 33.3 hectares objeto do auto de infração supracitado, descrita em mapa no respectivo processo administrativo, até decisão ulterior,  condicionada à apresentação de documentação que comprove a regularização da atividade.'' |
+| `descricao_infracao` | Ficam embargadas quaisquer atividades na área de 43,94 hectares objeto do auto de infração supracitado, descrita em mapa no respectivo processo administrativo, até decisão ulterior, condicionada à apresentação de documentação que comprove a regularização da atividade. |
 | `situacao` | ativo |
 | `data_desembargo` | — |
 | `carga_id` | ibama_embargos:20261103T210432 |
@@ -105,36 +105,36 @@ O registro vigente é da mesma carga usada pela evidência.
 
 | campo | valor |
 |---|---|
-| `execucao_id` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
+| `execucao_id` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
 | `tipo` | demonstracao |
-| `iniciada_em` | 09/12/2026 01:08 |
+| `iniciada_em` | 09/12/2026 10:58 |
 | `comando` | python -m pipeline.prediagnostico --demo |
-| `versao_codigo` | be6d178 |
+| `versao_codigo` | 35c3dd3 |
 
 ## Alerta DETER confirmado pelo PRODES
 
-**1. Rótulo na ficha** (`MG-3148103-6245AC9B371A4422B2FA8011CFCC5566.html`, CAR `MG-3148103-6245AC9B371A4422B2FA8011CFCC5566`): Desmatamento após 31/12/2020 (EUDR) · ✕ pendência
+**1. Rótulo na ficha** (`MG-3148103-A63D0A01090844CF89342D2544C5847F.html`, CAR `MG-3148103-A63D0A01090844CF89342D2544C5847F`): Desmatamento após 31/12/2020 (EUDR) · ✕ pendência
 
 **0. Chaves que a ficha mostra** (seção Rastreabilidade)
 
 | campo | valor |
 |---|---|
-| `execucao_id na ficha` | — |
-| `resultado_id na ficha` | — |
-| `execucao_id no lago` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
-| `resultado_id no lago` | 1ab63e2d-221c-4cb2-a352-5be766f66969 |
+| `execucao_id na ficha` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
+| `resultado_id na ficha` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
+| `execucao_id no lago` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
+| `resultado_id no lago` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
 
-Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica sem conferência.
+As chaves da ficha são as mesmas de `diag.resultado_imovel`.
 
 **2. `diag.criterio`**
 
 | campo | valor |
 |---|---|
-| `resultado_id` | 1ab63e2d-221c-4cb2-a352-5be766f66969 |
+| `resultado_id` | 17627be5-5a28-49e6-8bc5-2c594c044bec |
 | `chave` | desmatamento |
 | `criterio_ab_s` | — |
 | `situacao` | pendência |
-| `evidencia` | 3 alerta(s) DETER (56.6 ha no imóvel): 2 confirmado, 1 não confirmado; 8 polígono(s) PRODES após 2020 (64.7 ha no imóvel) |
+| `evidencia` | 2 alerta(s) DETER (24.9 ha no imóvel): 1 já suprimido antes, 1 confirmado; 3 polígono(s) PRODES após 2020 (23.9 ha no imóvel) |
 | `fonte` | INPE DETER e PRODES |
 | `aviso` | — |
 
@@ -142,17 +142,17 @@ Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica
 
 | campo | valor |
 |---|---|
-| `evidencia_id` | 95f3ce03-4803-4de7-8b13-340bbf5122c4 |
+| `evidencia_id` | 10c5612f-96e2-4e6a-b36b-ed91647c8228 |
 | `chave_criterio` | desmatamento |
 | `tabela` | ref.alerta_deter |
-| `registro_id` | cerrado:2011289_hist:44c5d9587dc5 |
+| `registro_id` | cerrado:2042384_hist:31d623cd6f75 |
 | `carga_id` | inpe_deter:20261103T210437 |
-| `classe` | principal |
-| `inter_ha` | 8.4585 |
-| `fracao_objeto` | 1.0000 |
+| `classe` | parcial |
+| `inter_ha` | 1.6811 |
+| `fracao_objeto` | 0.0564 |
 | `fracao_car` | — |
-| `largura_m` | 128.7852 |
-| `data_imagem` | 04/08/2022 |
+| `largura_m` | 42.2520 |
+| `data_imagem` | 25/02/2024 |
 
 `detalhes_json`:
 
@@ -160,51 +160,83 @@ Ficha gravada antes da issue #60: não traz as chaves; o elo ficha → lago fica
 |---|---|
 | `camada` | cerrado |
 | `classe_deter` | DESMATAMENTO_CR |
-| `area_km2` | 0.0854 |
-| `satelite` | CBERS-4 |
+| `area_km2` | 0.2997 |
+| `satelite` | AMAZONIA-1 |
 | `situacao_prodes` | confirmado |
-| `anos_prodes` | 2023 |
-| `fracao_prodes_posterior` | 0.9154 |
+| `anos_prodes` | 2024 |
+| `fracao_prodes_posterior` | 0.1034 |
 | `fracao_prodes_anterior` | 0.0000 |
-| `uuids_prodes_posterior` | e714809b-4a32-43e0-b8ba-158c27645bf1 |
+| `uuids_prodes_posterior` | a36fb917-8f4f-4d85-a24a-02e069311316;bc962dc2-06f0-49b6-a3e0-74e2b48d06cb |
+| `uuids_prodes_anterior` |  |
 | `geometria_base` | car |
 
-**4. Registro de origem em `ref.alerta_deter`** (id_alerta = `cerrado:2011289_hist:44c5d9587dc5`)
+**4. Registro de origem em `ref.alerta_deter`** (id_alerta = `cerrado:2042384_hist:31d623cd6f75`)
 
 | campo | valor |
 |---|---|
-| `id_alerta` | cerrado:2011289_hist:44c5d9587dc5 |
+| `id_alerta` | cerrado:2042384_hist:31d623cd6f75 |
 | `camada` | cerrado |
-| `gid` | 2011289_hist |
+| `gid` | 2042384_hist |
 | `classe` | DESMATAMENTO_CR |
-| `data_imagem` | 04/08/2022 |
-| `mes_publicacao` | 01/08/2022 |
+| `data_imagem` | 25/02/2024 |
+| `mes_publicacao` | 01/02/2024 |
 | `uf` | MG |
 | `cod_municipio` | 3148103 |
 | `municipio` | Patrocínio |
-| `area_km2` | 0.0854 |
-| `satelite` | CBERS-4 |
-| `sensor` | AWFI |
+| `area_km2` | 0.2997 |
+| `satelite` | AMAZONIA-1 |
+| `sensor` | WFI |
 | `carga_id` | inpe_deter:20261103T210437 |
 
 O registro vigente é da mesma carga usada pela evidência.
 
-Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `e714809b-4a32-43e0-b8ba-158c27645bf1`):
+Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `a36fb917-8f4f-4d85-a24a-02e069311316`):
 
 | campo | valor |
 |---|---|
-| `uuid` | e714809b-4a32-43e0-b8ba-158c27645bf1 |
+| `uuid` | a36fb917-8f4f-4d85-a24a-02e069311316 |
 | `bioma` | cerrado |
-| `ano_prodes` | 2023 |
-| `data_imagem` | 10/07/2023 |
+| `ano_prodes` | 2024 |
+| `data_imagem` | 11/08/2024 |
 | `uf` | MG |
 | `uf_fonte` | MG |
 | `data_publicacao` | 16/10/2026 |
-| `classe` | d2023 |
-| `area_km2_fonte` | 0.3151 |
-| `area_km2` | 0.3147 |
-| `satelite` | Landsat8 |
-| `sensor` | OLI |
+| `classe` | d2024 |
+| `area_km2_fonte` | 0.0317 |
+| `area_km2` | 0.0316 |
+| `satelite` | Sentinel-2 |
+| `sensor` | MSI |
+| `carga_id` | inpe_prodes:20261103T210506 |
+
+Carga do incremento em `meta.carga`:
+
+| campo | valor |
+|---|---|
+| `carga_id` | inpe_prodes:20261103T210506 |
+| `fonte` | inpe_prodes |
+| `tipo_dado` | arquivo (shapefile por bioma), lote das 27 UFs com verificação mensal |
+| `iniciada_em` | 03/11/2026 21:05 |
+| `status` | ok |
+| `url` | — |
+| `sha256_entrada` | — |
+| `registros_produzidos` | 1494010 |
+
+Incremento PRODES que confirmou o alerta (`ref.desmatamento_prodes`, uuid = `bc962dc2-06f0-49b6-a3e0-74e2b48d06cb`):
+
+| campo | valor |
+|---|---|
+| `uuid` | bc962dc2-06f0-49b6-a3e0-74e2b48d06cb |
+| `bioma` | cerrado |
+| `ano_prodes` | 2024 |
+| `data_imagem` | 11/08/2024 |
+| `uf` | MG |
+| `uf_fonte` | MG |
+| `data_publicacao` | 16/10/2026 |
+| `classe` | d2024 |
+| `area_km2_fonte` | 0.0297 |
+| `area_km2` | 0.0296 |
+| `satelite` | Sentinel-2 |
+| `sensor` | MSI |
 | `carga_id` | inpe_prodes:20261103T210506 |
 
 Carga do incremento em `meta.carga`:
@@ -237,8 +269,8 @@ Carga do incremento em `meta.carga`:
 
 | campo | valor |
 |---|---|
-| `execucao_id` | c31a37f2-1c0f-4009-9ee2-2415737f45f3 |
+| `execucao_id` | a0f3c15c-4ab8-41e3-834e-c50c5cdc49e4 |
 | `tipo` | demonstracao |
-| `iniciada_em` | 09/12/2026 01:08 |
+| `iniciada_em` | 09/12/2026 10:58 |
 | `comando` | python -m pipeline.prediagnostico --demo |
-| `versao_codigo` | be6d178 |
+| `versao_codigo` | 35c3dd3 |
