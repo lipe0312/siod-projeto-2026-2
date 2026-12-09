@@ -111,8 +111,9 @@ MATRIZ: tuple[Criterio, ...] = (
              f"Ordem para cada alerta DETER (cobertura sobre o alerta inteiro, limiar {config.PRODES_LIMIAR_CONFIRMACAO:.0%}): "
              f"1) PRODES posterior ≥ limiar: confirmado; 2) senão, PRODES anterior ≥ limiar: já suprimido antes; "
              f"3) senão, alerta após 31/07 do último ano publicado: aguardando consolidação; 4) senão: não confirmado. "
-             f"Pendência: alerta confirmado ou PRODES ≥ {_prodes_certo()}; indício: PRODES {_prodes_certo() - 1} e "
-             f"alerta não confirmado",
+             f"Pendência: alerta confirmado ou PRODES ≥ {_prodes_certo()}; indício: PRODES {_prodes_certo() - 1} ou "
+             f"alerta dentro do imóvel em qualquer outra situação (já suprimido, aguardando, não confirmado); "
+             f"no resto do imóvel fora da área de produção, todo achado é indício",
              (("DETER", "inpe_deter"), ("PRODES", "inpe_prodes"))),
 )
 
